@@ -16,6 +16,8 @@ eleventyComputed:
 
 {% if caso.plantilla == "sia" %}
   {% include "casos/sia.njk" %}
+{% elif caso.plantilla == "afiliacion" %}
+  {% include "casos/afiliacion.njk" %}
 {% else %}
   {% include "secciones/caso.njk" %}
 {% endif %}

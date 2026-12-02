@@ -39,43 +39,12 @@
     "plantilla": "sia"
   },
   {
-    "slug": "home-app",
-    "nombre": "Proyecto en construcción",
-    "etiqueta": "[Empresa · Año]",
-    "imagen": "",
+    "slug": "afiliacion-empresas",
+    "nombre": "Afiliación de empresas",
+    "etiqueta": "Caja Los Andes · Flujo web para pymes",
+    "imagen": "/img/afiliacion/inicio.jpg",
     "color": "blanco",
-    "contexto": "[¿Qué estaba pasando? ¿A quién afectaba y cómo lo sabías?]",
-    "objetivo": "[Qué buscaba lograr el proyecto, idealmente medible.]",
-    "metodologias": [
-      "Entrevistas",
-      "Benchmark",
-      "Journey map",
-      "Card sorting",
-      "Wireframes",
-      "Test de usabilidad"
-    ],
-    "proceso": [
-      {
-        "paso": "Descubrir",
-        "detalle": "[Qué investigaste.]"
-      },
-      {
-        "paso": "Definir",
-        "detalle": "[Hallazgos e insights.]"
-      },
-      {
-        "paso": "Idear",
-        "detalle": "[Propuestas y prototipos.]"
-      },
-      {
-        "paso": "Validar",
-        "detalle": "[Pruebas e iteraciones.]"
-      }
-    ],
-    "solucionImagen": "",
-    "resultado": "[+X%]",
-    "resultadoDetalle": "[Qué mejoró.]",
-    "enConstruccion": true
+    "plantilla": "afiliacion"
   },
   {
     "slug": "proyecto-3",

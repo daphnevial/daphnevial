@@ -1,0 +1,223 @@
+{#- Caso de estudio: Afiliación de empresas (Caja Los Andes).
+    Imágenes en src/img/afiliacion/. -#}
+{%- macro pantalla(archivo, texto) -%}
+<div class="cs-img cs-img-natural"><img src="/img/afiliacion/{{ archivo }}" alt="{{ texto }}" loading="lazy"></div>
+{%- endmacro -%}
+
+<div class="cs">
+
+  <!-- Portada -->
+  <section class="cs-bloque">
+    <div class="cs-grid cs-3-1">
+      <div class="card cs-hero">
+        <span class="badge-texto">Caso de estudio · {{ caso.etiqueta }}</span>
+        <h1 class="cs-titulo">Afiliar una empresa: de 90 a <span class="rojo">11 días</span>.</h1>
+        <p class="cs-intro">Rediseñé el proceso con el que una pyme se afilia a Caja Los Andes: un trámite análogo que tardaba 90 días en promedio pasó a ser un flujo web de 5 pasos que se resuelve en 11 días.</p>
+      </div>
+      <dl class="card card-oscuro cs-ficha">
+        <dt>Rol</dt><dd>Diseñadora UX/UI: research, arquitectura de información, UI y pruebas con usuarios</dd>
+        <dt>Plataforma</dt><dd>Web desktop (Sucursal Virtual Empresas / Mi Portal Empresa), para pymes</dd>
+        <dt>Equipo</dt><dd>3 personas</dd>
+        <dt>Herramientas</dt><dd>Figma, Design System federado, Maze, Looker Studio</dd>
+      </dl>
+    </div>
+    <div class="cs-grid cs-3-1">
+      <div class="card card-turquesa cs-portada">
+        <div class="cs-img cs-img-natural"><img src="/img/afiliacion/inicio.jpg" alt="Pantalla de inicio del proceso de afiliación de empresas"></div>
+      </div>
+      <div class="cs-grid cs-cifras">
+        <div class="card card-rojo cs-cifra"><span class="cs-cifra-num">11 días</span><span>antes eran 90</span></div>
+        <div class="card cs-cifra"><span class="cs-cifra-num">5 pasos</span><span>en un flujo web</span></div>
+        <div class="card cs-cifra"><span class="cs-cifra-num">4 actores</span><span>en un mismo trámite</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 Contexto -->
+  <section class="cs-bloque">
+    <h2 class="cs-h2"><span class="cs-num">01</span>Contexto</h2>
+    <div class="cs-grid cs-2-1">
+      <div class="card cs-pad">
+        <p class="cs-texto">Para que sus trabajadores accedan a los beneficios de una caja de compensación, la empresa debe afiliarse. No es un formulario simple: es un trámite regulado por la Superintendencia de Seguridad Social (SUSESO).</p>
+        <p class="cs-texto muted-texto">Afiliarse exige que los trabajadores voten en asamblea, que la empresa acredite su existencia legal y tributaria, que los representantes legales firmen y que la Caja verifique el domicilio con una visita.</p>
+      </div>
+      <div class="card card-turquesa cs-pad">
+        <span class="kicker celeste">Usuarios principales</span>
+        <p class="frase">Pymes: negocios sin un área legal ni de RR.HH. que se encargue del trámite.</p>
+      </div>
+    </div>
+    <p class="cs-lead">En el proceso participan al menos cuatro personas distintas:</p>
+    <div class="cs-grid cs-4">
+      {% for a in [
+        ["Solicitante", "Quien inicia el trámite, muchas veces alguien de RR.HH. o administración."],
+        ["Representantes legales", "Validan y firman los documentos."],
+        ["Quien recibe la visita", "Confirma el domicilio en terreno."],
+        ["Administrador del portal", "Gestionará nóminas, licencias y permisos en Mi Portal Empresa."]
+      ] %}
+      <div class="card cs-usuario{% if loop.first %} card-turquesa{% endif %}">
+        <h3>{{ a[0] }}</h3>
+        <p>{{ a[1] }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- 02 Problema -->
+  <section class="cs-bloque">
+    <h2 class="cs-h2"><span class="cs-num">02</span>El problema</h2>
+    <p class="cs-lead">Afiliarse tomaba casi 3 meses porque todo el trámite dependía del correo electrónico y del trabajo manual de un ejecutivo. Así funcionaba el proceso análogo:</p>
+    <ol class="cs-grid cs-5 cs-pasos">
+      {% for p in [
+        "La empresa llenaba un formulario con sus datos de contacto y de la empresa.",
+        "Un ejecutivo respondía y compartía su correo.",
+        "La empresa enviaba la documentación por correo, muchas veces repartida en varios correos.",
+        "El ejecutivo reunía y ordenaba a mano los documentos enviados por separado.",
+        "Al final, el directorio firmaba la afiliación."
+      ] %}
+      <li class="card cs-paso">
+        <span class="cs-mini rojo">Paso {{ loop.index }}</span>
+        <span class="cs-paso-detalle">{{ p }}</span>
+      </li>
+      {% endfor %}
+    </ol>
+    <div class="card card-oscuro cs-pad">
+      <span class="kicker celeste">Dónde se perdía el tiempo</span>
+      <div class="cs-grid cs-4 cs-perdidas">
+        {% for d in [
+          ["Documentos dispersos", "Cada correo extra obligaba al ejecutivo a reunir y ordenar archivos, y el trámite se alargaba."],
+          ["Todo pasaba por una persona", "El avance dependía de que el ejecutivo respondiera, revisara y pidiera lo que faltaba."],
+          ["Pasos en serie", "La firma del directorio llegaba solo después de completar todo lo anterior."],
+          ["Sin visibilidad", "La empresa no tenía cómo saber en qué etapa iba su solicitud."]
+        ] %}
+        <div><h3>{{ d[0] }}</h3><p>{{ d[1] }}</p></div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="card card-rojo cs-pad">
+      <span class="kicker">Pregunta de diseño</span>
+      <p class="cs-objetivo">¿Cómo podríamos llevar la afiliación a un flujo digital donde la pyme entregue todo de una vez, sin depender del ida y vuelta por correo con un ejecutivo?</p>
+    </div>
+  </section>
+
+  <!-- 03 Objetivos -->
+  <section class="cs-bloque">
+    <h2 class="cs-h2"><span class="cs-num">03</span>Objetivos</h2>
+    <div class="card cs-pad">
+      <table class="cs-tabla cs-tabla-3">
+        <thead><tr><th scope="col">Para</th><th scope="col">Objetivo</th><th scope="col">Cómo lo medimos</th></tr></thead>
+        <tbody>
+          {% for o in [
+            ["Empresas", "Completar la afiliación en línea, sin ir a sucursal ni depender de un ejecutivo", "Tasa de solicitudes completadas"],
+            ["Empresas", "Saber desde el inicio qué documentos y personas se necesitan", "Abandono en el paso de documentos"],
+            ["Caja Los Andes", "Recibir solicitudes completas y válidas a la primera", "Solicitudes rechazadas o devueltas por documentación"],
+            ["Caja Los Andes", "Acortar el tiempo entre solicitud y aprobación", "Días promedio hasta la aprobación (línea base: 90 días)"]
+          ] %}
+          <tr><th scope="row">{{ o[0] }}</th><td class="cs-td-fuerte">{{ o[1] }}</td><td>{{ o[2] }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 04 Discovery -->
+  <section class="cs-bloque">
+    <h2 class="cs-h2"><span class="cs-num">04</span>Discovery</h2>
+    <p class="cs-lead">Partimos mirando cómo resolvían la afiliación otras instituciones, y combinamos datos de uso con pruebas en terreno para validar las ideas.</p>
+    <div class="cs-grid cs-5">
+      {% for m in [
+        ["Benchmark", "Mutual de Seguridad y ACHS", "Entender cómo otras instituciones digitalizaron un trámite parecido y qué patrones reutilizar."],
+        ["Datos en Looker Studio", "Flujo de afiliación existente", "Detectar en qué pasos abandonaban las empresas."],
+        ["Testeo de guerrilla", "Pymes de Barrio Italia", "Validar en terreno si entendían el flujo y si confiarían en una IA para revisar sus documentos."],
+        ["Pruebas moderadas", "", "Observar cómo recorrían el flujo y dónde dudaban."],
+        ["Pruebas no moderadas en Maze", "", "Validar iteraciones del prototipo con métricas de éxito y tiempo."]
+      ] %}
+      <div class="card cs-entrevista">
+        <span class="cs-entrevista-area">{{ m[0] }}</span>
+        {% if m[1] %}<span class="cs-mini rojo">{{ m[1] }}</span>{% endif %}
+        <span class="cs-paso-detalle">{{ m[2] }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="cs-grid cs-2">
+      <div class="card cs-pad cs-hallazgo">
+        <span class="cs-hallazgo-num">1</span>
+        <h3>Las pymes entendían el flujo</h3>
+        <p>Recorrían los 5 pasos sin ayuda y sabían qué hacer en cada uno.</p>
+      </div>
+      <div class="card card-turquesa cs-pad cs-hallazgo">
+        <span class="cs-hallazgo-num">2</span>
+        <h3>Confiaban en que una IA revisara sus documentos</h3>
+        <p class="cs-texto-claro">Eso validó la decisión de revisar cada archivo automáticamente al subirlo, en lugar de esperar a un ejecutivo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Decisiones de diseño -->
+  <section class="cs-bloque">
+    <h2 class="cs-h2"><span class="cs-num">05</span>Decisiones de diseño</h2>
+    <p class="cs-lead">Con el benchmark como base, boceté en wireframes distintas ideas de cómo sería la afiliación digital. La más sólida pasó a un primer prototipo, que testeamos en guerrilla con pymes de Barrio Italia antes de llevarlo a alta fidelidad. Cada decisión responde a un problema detectado, y todo se construyó con componentes del Design System federado de la Caja.</p>
+    <div class="card cs-pad">
+      <table class="cs-tabla">
+        <thead><tr><th scope="col">Problema</th><th scope="col">Decisión</th></tr></thead>
+        <tbody>
+          {% for d in [
+            ["Personas que no son empresas entraban al flujo equivocado", "Filtro de entrada por RUT, con un aviso que deriva a pensionados, dependientes e independientes a su canal"],
+            ["No se sabía cuánto faltaba ni qué venía", "Stepper de 5 pasos con título y descripción de cada etapa"],
+            ["Datos repetidos y errores de tipeo", "Autocompletar razón social y dirección al validar el RUT de la empresa"],
+            ["Pedir documentos que no aplican a esa empresa", "Preguntas condicionales (oficina virtual SII, afiliación a otra caja) que activan solo los documentos necesarios"],
+            ["Documentos enviados en varios correos que el ejecutivo debía ordenar a mano", "Documentos separados en “para completar” (con plantilla descargable) y “que debes adjuntar” (indicando que salen del SII o Registro Civil)"],
+            ["Carga documental opaca y miedo a equivocarse", "Revisión con IA de cada documento al subirlo, con estado “Validado”, más descripción y ayuda en cada uno"],
+            ["Roles confusos entre las personas involucradas", "Opciones “Seré yo / Será un representante / Será otra persona” para la visita y el administrador"],
+            ["Contactos mal escritos que cortaban la firma o la visita", "Confirmación de correo y teléfono"],
+            ["Incertidumbre después de enviar", "Pantalla final con las 3 etapas, validaciones en paralelo y nombres de los firmantes"]
+          ] %}
+          <tr><th scope="row">{{ d[0] }}</th><td>{{ d[1] }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 06 La solución -->
+  <section class="cs-bloque">
+    <h2 class="cs-h2"><span class="cs-num">06</span>La solución</h2>
+    <p class="cs-lead">Un flujo web de 5 pasos que guarda el avance, explica cada requisito y termina mostrando qué pasará con la solicitud.</p>
+    {% for s in [
+      ["paso1.png", "Paso 1", "Información del solicitante", "Datos de quien hace el trámite. El texto explica por qué los contactos importan: por ahí llegará todo el seguimiento."],
+      ["paso2.png", "Paso 2", "Información de la empresa", "Al validar el RUT se completan razón social y dirección. Dos preguntas condicionales definen qué documentos se pedirán. Se avisa de la visita de domicilio y se designa quién la recibe."],
+      ["paso3.png", "Paso 3", "Carga de documentos", "Dos grupos: documentos para completar, con plantilla oficial descargable, y documentos para adjuntar, indicando dónde se obtienen. Una IA revisa cada documento al subirlo y lo marca como “Validado”; cada uno tiene además descripción y ayuda."],
+      ["paso4.png", "Paso 4", "Representantes legales", "El nombre llega desde los datos de la empresa; solo se piden contacto y foto del carnet. Se explica que cada representante recibirá un correo para firmar."],
+      ["paso5.png", "Paso 5", "Perfil de la sucursal virtual", "Se define quién será administrador de Mi Portal Empresa, con un recuadro que explica qué puede hacer ese perfil."],
+      ["confirmacion.png", "Final", "Confirmación", "Una línea de tiempo muestra las 3 etapas: solicitud enviada, firma y visita en paralelo, y aprobación con su plazo."]
+    ] %}
+    <div class="cs-grid cs-1-2 cs-paso-pantalla">
+      <div class="card cs-pad{% if loop.last %} card-turquesa{% endif %}">
+        <span class="cs-mini {{ 'celeste' if loop.last else 'rojo' }}">{{ s[1] }}</span>
+        <h3 class="cs-paso-titulo">{{ s[2] }}</h3>
+        <p class="{{ 'cs-texto-claro' if loop.last else 'cs-texto muted-texto' }}">{{ s[3] }}</p>
+      </div>
+      <figure class="card cs-pantalla">
+        {{ pantalla(s[0], s[1] + ": " + s[2]) }}
+      </figure>
+    </div>
+    {% endfor %}
+  </section>
+
+  <!-- Resultados y aprendizajes -->
+  <section class="cs-bloque">
+    <h2 class="cs-h2">Resultados y aprendizajes</h2>
+    <div class="cs-grid cs-1-2">
+      <div class="card card-turquesa cs-pad">
+        <span class="kicker celeste">Resultado</span>
+        <span class="cs-resultado-num">90 → 11 días</span>
+        <p class="cs-texto-claro">La afiliación bajó de 90 a 11 días en promedio: pasó de ser un trámite análogo a uno digital que las pymes completan solas.</p>
+      </div>
+      <div class="card cs-pad cs-aprendizajes">
+        <span class="kicker rojo">Lo que aprendí</span>
+        <div><h3>Explicar el porqué reduce más fricción que acortar</h3><p>En un trámite legal, explicar el porqué de cada requisito reduce más fricción que acortar el formulario.</p></div>
+        <div><h3>Mostrar quién hace qué</h3><p>Un proceso con varios actores necesita mostrar quién hace qué, no solo qué falta.</p></div>
+      </div>
+    </div>
+  </section>
+
+</div>
