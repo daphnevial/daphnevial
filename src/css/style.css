@@ -58,6 +58,7 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* Grilla bento */
 .bento { display: grid; gap: 16px; }
+.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .span-2 { grid-column: span 2; }
@@ -133,6 +134,7 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .en-construccion { cursor: default; }
 .en-construccion:hover { transform: none !important; }
 .en-construccion .imagen { font-style: italic; opacity: .85; }
+.seccion > .bento + .bento { margin-top: -8px; }
 
 /* Caso de estudio */
 .titulo-caso { margin: 0; font-size: 56px; font-weight: 900; letter-spacing: -0.03em; line-height: 1; }

@@ -12,14 +12,20 @@
     <h2 class="titulo">Proyectos</h2>
     <span class="muted">Haz clic en un proyecto para ver el caso de estudio</span>
   </div>
+  {%- macro tarjeta(p, grande) -%}
+    {% set clase = "card card-" + p.color + (" proyecto-principal span-2 row-2" if grande else " proyecto") + (" en-construccion" if p.enConstruccion else "") %}
+    {% if p.enConstruccion %}
+    <div class="{{ clase }}">{{ contenido(p, grande) }}</div>
+    {% else %}
+    <a href="/casos/{{ p.slug }}/" class="{{ clase }}">{{ contenido(p, grande) }}</a>
+    {% endif %}
+  {%- endmacro %}
   <div class="bento cols-3">
-    {% for p in casos %}
-      {% set clase = "card card-" + p.color + (" proyecto-principal span-2 row-2" if loop.first else " proyecto") + (" en-construccion" if p.enConstruccion else "") %}
-      {% if p.enConstruccion %}
-      <div class="{{ clase }}">{{ contenido(p, loop.first) }}</div>
-      {% else %}
-      <a href="/casos/{{ p.slug }}/" class="{{ clase }}">{{ contenido(p, loop.first) }}</a>
-      {% endif %}
-    {% endfor %}
+    {% for p in casos.slice(0, 3) %}{{ tarjeta(p, loop.first) }}{% endfor %}
   </div>
+  {% if casos.length > 3 %}
+  <div class="bento cols-2">
+    {% for p in casos.slice(3) %}{{ tarjeta(p, false) }}{% endfor %}
+  </div>
+  {% endif %}
 </section>

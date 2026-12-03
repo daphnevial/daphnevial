@@ -53,5 +53,21 @@
     "imagen": "/img/bendipet/portada.png",
     "color": "rojo",
     "plantilla": "bendipet"
+  },
+  {
+    "slug": "caso-4",
+    "nombre": "Caso en construcción",
+    "etiqueta": "",
+    "imagen": "",
+    "color": "blanco",
+    "enConstruccion": true
+  },
+  {
+    "slug": "caso-5",
+    "nombre": "Caso en construcción",
+    "etiqueta": "",
+    "imagen": "",
+    "color": "turquesa",
+    "enConstruccion": true
   }
 ]
