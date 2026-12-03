@@ -152,35 +152,9 @@
     </div>
   </section>
 
-  <!-- 05 Decisiones de diseño -->
+  <!-- 05 La solución -->
   <section class="cs-bloque">
-    <h2 class="cs-h2"><span class="cs-num">05</span>Decisiones de diseño</h2>
-    <p class="cs-lead">Con el benchmark como base, boceté en wireframes distintas ideas de cómo sería la afiliación digital. La más sólida pasó a un primer prototipo, que testeamos en guerrilla con pymes de Barrio Italia antes de llevarlo a alta fidelidad. Cada decisión responde a un problema detectado, y todo se construyó con componentes del Design System federado de la caja de compensación.</p>
-    <div class="card cs-pad">
-      <table class="cs-tabla">
-        <thead><tr><th scope="col">Problema</th><th scope="col">Decisión</th></tr></thead>
-        <tbody>
-          {% for d in [
-            ["Personas que no son empresas entraban al flujo equivocado", "Filtro de entrada por RUT, con un aviso que deriva a pensionados, dependientes e independientes a su canal"],
-            ["No se sabía cuánto faltaba ni qué venía", "Stepper de 5 pasos con título y descripción de cada etapa"],
-            ["Datos repetidos y errores de tipeo", "Autocompletar razón social y dirección al validar el RUT de la empresa"],
-            ["Pedir documentos que no aplican a esa empresa", "Preguntas condicionales (oficina virtual SII, afiliación a otra caja) que activan solo los documentos necesarios"],
-            ["Documentos enviados en varios correos que el ejecutivo debía ordenar a mano", "Documentos separados en “para completar” (con plantilla descargable) y “que debes adjuntar” (indicando que salen del SII o Registro Civil)"],
-            ["Carga documental opaca y miedo a equivocarse", "Revisión con IA de cada documento al subirlo, con estado “Validado”, más descripción y ayuda en cada uno"],
-            ["Roles confusos entre las personas involucradas", "Opciones “Seré yo / Será un representante / Será otra persona” para la visita y el administrador"],
-            ["Contactos mal escritos que cortaban la firma o la visita", "Confirmación de correo y teléfono"],
-            ["Incertidumbre después de enviar", "Pantalla final con las 3 etapas, validaciones en paralelo y nombres de los firmantes"]
-          ] %}
-          <tr><th scope="row">{{ d[0] }}</th><td>{{ d[1] }}</td></tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- 06 La solución -->
-  <section class="cs-bloque">
-    <h2 class="cs-h2"><span class="cs-num">06</span>La solución</h2>
+    <h2 class="cs-h2"><span class="cs-num">05</span>La solución</h2>
     <p class="cs-lead">Un flujo web de 5 pasos que guarda el avance, explica cada requisito y termina mostrando qué pasará con la solicitud.</p>
     {% for s in [
       ["paso1.png", "Paso 1", "Información del solicitante", "Datos de quien hace el trámite. El texto explica por qué los contactos importan: por ahí llegará todo el seguimiento."],
