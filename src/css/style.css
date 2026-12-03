@@ -1,4 +1,4 @@
-/* Portafolio Daphne Vial — Bento · Verde bosque y mostaza */
+/* Portafolio Daphne Vial — Bento · Turquesa y mostaza */
 :root {
   /* Paleta base */
   --fondo: #F5EFE3;          /* crema */
@@ -10,12 +10,12 @@
   --rojo-claro: #F1CB80;
   --rojo-oscuro: #8F6414;    /* mostaza oscura, legible sobre claro */
   --sobre-mostaza: #1A2420;
-  /* Acento principal: verde bosque (antes turquesa) */
-  --turquesa: #1F4D3A;
-  --turquesa-claro: #3A6B55;
-  --turquesa-palido: #E6ECE3;
-  --turquesa-texto: #1F4D3A;
-  --turquesa-label: #1F4D3A;
+  /* Acento principal: turquesa */
+  --turquesa: #2BA3B4;
+  --turquesa-claro: #5FBCC9;
+  --turquesa-palido: #E0F2F4;
+  --turquesa-texto: #16707D;   /* turquesa oscuro, legible sobre claro */
+  --turquesa-label: #16707D;
   --turquesa-profundo: #E8B04B;  /* etiquetas sobre verde */
   --celeste: #E8B04B;            /* etiquetas sobre oscuro */
   --sobre-oscuro: #D9DED6;
@@ -80,7 +80,10 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .card-oscuro { background: var(--tinta); color: var(--blanco); }
 .card-turquesa { background: var(--turquesa); color: var(--blanco); }
 .card-blanco { background: var(--blanco); color: var(--tinta); }
-.card-verde-claro { background: #3D6B57; color: var(--blanco); }
+.card-verde-claro { background: #16707D; color: var(--blanco); }
+/* Sobre turquesa: textos claros en blanco y etiquetas en turquesa muy oscuro */
+.card-turquesa { --sobre-oscuro: #FFFFFF; --celeste: #0B3A41; }
+.card-turquesa .badge-texto, .card-turquesa .cs-resultado-num, .card-turquesa cite { color: #0B3A41 !important; }
 .pad-36 { padding: 36px; }
 .pad-40 { padding: 40px; gap: 16px; }
 
