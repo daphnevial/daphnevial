@@ -82,8 +82,11 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .card-blanco { background: var(--blanco); color: var(--tinta); }
 .card-verde-claro { background: #16707D; color: var(--blanco); }
 /* Sobre turquesa: textos claros en blanco y etiquetas en turquesa muy oscuro */
-.card-turquesa { --sobre-oscuro: #FFFFFF; --celeste: #0B3A41; }
-.card-turquesa .badge-texto, .card-turquesa .cs-resultado-num, .card-turquesa cite { color: #0B3A41 !important; }
+.card-turquesa, .card-verde-claro { --sobre-oscuro: #FFFFFF; --celeste: #FFFFFF; }
+.card-turquesa .badge-texto, .card-turquesa .cs-resultado-num, .card-turquesa cite,
+.card-turquesa .rojo, .card-turquesa .cs-hallazgo-num,
+.card-verde-claro .kicker, .card-verde-claro .rojo { color: #FFFFFF !important; }
+.card-turquesa .cs-etiqueta-mostaza { background: var(--blanco); color: var(--turquesa-texto); }
 .pad-36 { padding: 36px; }
 .pad-40 { padding: 40px; gap: 16px; }
 
