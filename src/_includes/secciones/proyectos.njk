@@ -1,7 +1,7 @@
 {%- macro contenido(p, grande) -%}
   {% if grande and p.etiqueta and not p.enConstruccion %}<span class="badge-texto">{{ p.etiqueta }}</span>{% endif %}
   <div class="imagen {{ 'imagen-grande' if grande else 'imagen-chica' }}">
-    {%- if p.imagen %}<img src="{{ p.imagen }}" alt="{{ p.nombre }}">
+    {%- if p.imagen %}<img src="{{ p.imagen }}?v={{ version }}" alt="{{ p.nombre }}">
     {%- elif p.enConstruccion %}En construcción
     {%- else %}[Imagen]{% endif -%}
   </div>

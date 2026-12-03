@@ -12,7 +12,7 @@
   handoff: "handoff.png"
 } -%}
 {%- macro imagen(archivo, texto, clase="") -%}
-<div class="cs-img {{ clase }}">{% if archivo %}<img src="/img/sia/{{ archivo }}" alt="{{ texto }}" loading="lazy">{% else %}<span>[{{ texto }}]</span>{% endif %}</div>
+<div class="cs-img {{ clase }}">{% if archivo %}<img src="/img/sia/{{ archivo }}?v={{ version }}" alt="{{ texto }}" loading="lazy">{% else %}<span>[{{ texto }}]</span>{% endif %}</div>
 {%- endmacro -%}
 
 <div class="cs">

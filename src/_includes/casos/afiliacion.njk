@@ -1,7 +1,7 @@
 {#- Caso de estudio: Afiliación de empresas (caja de compensación).
     Imágenes en src/img/afiliacion/. -#}
 {%- macro pantalla(archivo, texto) -%}
-<div class="cs-img cs-img-natural"><img src="/img/afiliacion/{{ archivo }}" alt="{{ texto }}" loading="lazy"></div>
+<div class="cs-img cs-img-natural"><img src="/img/afiliacion/{{ archivo }}?v={{ version }}" alt="{{ texto }}" loading="lazy"></div>
 {%- endmacro -%}
 
 <div class="cs">
@@ -22,7 +22,7 @@
       </dl>
     </div>
     <div class="card card-turquesa cs-portada">
-      <div class="cs-img cs-img-portada"><img src="/img/afiliacion/portada.png" alt="Pantallas del nuevo flujo de afiliación de empresas"></div>
+      <div class="cs-img cs-img-portada"><img src="/img/afiliacion/portada.png?v={{ version }}" alt="Pantallas del nuevo flujo de afiliación de empresas"></div>
     </div>
   </section>
 
