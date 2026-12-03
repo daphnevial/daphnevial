@@ -1,7 +1,7 @@
 /* Portafolio Daphne Vial — Bento · Turquesa y mostaza */
 :root {
   /* Paleta base */
-  --fondo: #F5EFE3;          /* crema */
+  --fondo: #EDEFEF;          /* gris muy claro */
   --tinta: #1A2420;          /* casi negro */
   --texto-suave: #4A5650;
   --blanco: #FFFFFF;
@@ -227,7 +227,7 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .cs-img { border-radius: 16px; overflow: hidden; background: var(--turquesa-palido); color: var(--turquesa-texto); display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 500; font-size: 15px; padding: 0; aspect-ratio: 16 / 10; }
 .cs-img span { padding: 16px; }
 .cs-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.cs-img-pantalla { background: transparent; border: 1px solid #ECE6DA; border-radius: 10px; }
+.cs-img-pantalla { background: transparent; border: 1px solid #E3E6E6; border-radius: 10px; }
 .cs-img-portada { aspect-ratio: 3 / 1; background: var(--turquesa-claro); color: var(--blanco); font-size: 18px; font-weight: 700; }
 .card-turquesa .cs-img { background: var(--turquesa-claro); color: var(--blanco); }
 
@@ -275,10 +275,10 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .cs-pantalla figcaption { display: flex; flex-direction: column; gap: 6px; padding: 0 8px 8px; }
 .cs-pantalla p { font-size: 14px; line-height: 1.5; color: var(--texto-suave); }
 .cs-tabla { width: 100%; border-collapse: collapse; }
-.cs-tabla thead th { text-align: left; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-suave); padding: 0 16px 14px 0; border-bottom: 1px solid #E6E0D3; }
+.cs-tabla thead th { text-align: left; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-suave); padding: 0 16px 14px 0; border-bottom: 1px solid #E3E6E6; }
 .cs-tabla tbody th { text-align: left; width: 50%; font-size: 17px; font-weight: 700; padding: 18px 24px 18px 0; vertical-align: top; }
 .cs-tabla td { font-size: 15px; line-height: 1.55; color: var(--texto-suave); padding: 18px 0; vertical-align: top; }
-.cs-tabla tbody tr + tr th, .cs-tabla tbody tr + tr td { border-top: 1px solid #E6E0D3; }
+.cs-tabla tbody tr + tr th, .cs-tabla tbody tr + tr td { border-top: 1px solid #E3E6E6; }
 
 /* Material visual */
 .cs-material { margin: 0; padding: 20px; gap: 14px; }
@@ -335,7 +335,7 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .cs-nota-test { flex-direction: column; align-items: flex-start; gap: 12px; }
   .cs-tabla thead { display: none; }
   .cs-tabla tr { display: block; padding: 14px 0; }
-  .cs-tabla tbody tr + tr { border-top: 1px solid #E6E0D3; }
+  .cs-tabla tbody tr + tr { border-top: 1px solid #E3E6E6; }
   .cs-tabla tbody th, .cs-tabla td { display: block; width: auto; padding: 0; border: 0 !important; }
   .cs-tabla td { margin-top: 6px; }
 }
