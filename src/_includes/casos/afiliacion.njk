@@ -46,20 +46,6 @@
         <p class="frase">Pymes: negocios sin un área legal ni de RR.HH. que se encargue del trámite.</p>
       </div>
     </div>
-    <p class="cs-lead">En el proceso participan al menos cuatro personas distintas:</p>
-    <div class="cs-grid cs-4">
-      {% for a in [
-        ["Solicitante", "Quien inicia el trámite, muchas veces alguien de RR.HH. o administración."],
-        ["Representantes legales", "Validan y firman los documentos."],
-        ["Quien recibe la visita", "Confirma el domicilio en terreno."],
-        ["Administrador del portal", "Gestionará nóminas, licencias y permisos en Mi Portal Empresa."]
-      ] %}
-      <div class="card cs-usuario{% if loop.first %} card-turquesa{% endif %}">
-        <h3>{{ a[0] }}</h3>
-        <p>{{ a[1] }}</p>
-      </div>
-      {% endfor %}
-    </div>
   </section>
 
   <!-- 02 Problema -->
