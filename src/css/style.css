@@ -300,6 +300,7 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .cs-img-natural img { height: auto; display: block; }
 .cs-cifras { grid-template-rows: repeat(3, 1fr); }
 .cs-cifra { padding: 24px 28px; gap: 4px; justify-content: center; font-size: 15px; }
+.cs-material .cs-img-natural { min-height: 0; background: transparent; }
 .cs-cifra-num { font-size: 36px; font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; }
 .cs-perdidas { margin-top: 8px; gap: 28px; }
 .cs-perdidas p { font-size: 15px; line-height: 1.55; color: var(--sobre-oscuro); margin-top: 6px; }
