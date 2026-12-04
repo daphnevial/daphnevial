@@ -2,16 +2,16 @@
     Imágenes: deja los archivos en src/img/home/ y escribe el nombre en la lista de abajo.
     Mientras un nombre esté vacío, se muestra un recuadro con su descripción. -#}
 {%- set img = {
-  portada: "",
+  portada: "portada.png",
   homeAntes: "home-antes.png",
   benchmark: "",
-  versionA: "",
+  versionA: "productos.png",
   versionB: "",
-  homeNuevo: "",
+  homeNuevo: "home-nuevo.png",
   cuentaVivienda: "",
-  productos: "",
-  beneficios: "",
-  ayuda: ""
+  productos: "productos.png",
+  beneficios: "beneficios.png",
+  ayuda: "ayuda.png"
 } -%}
 {%- macro figura(archivo, texto, clase="") -%}
 <figure class="card cs-material {{ clase }}">
@@ -188,8 +188,8 @@
       </table>
     </div>
     <div class="cs-grid cs-2">
-      {{ figura(img.versionA, "Versión A · Productos") }}
-      {{ figura(img.versionB, "Versión B · Mi Caja") }}
+      {{ figura(img.versionA, "Versión A · Productos", "cs-pantalla-movil") }}
+      {{ figura(img.versionB, "Versión B · Mi Caja", "cs-pantalla-movil") }}
     </div>
     <div class="card card-turquesa cs-pad">
       <span class="kicker celeste">Ganó la versión A, por mayor tasa de éxito</span>

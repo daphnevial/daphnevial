@@ -58,7 +58,7 @@
     "slug": "home-app",
     "nombre": "Rediseño del home de la app",
     "etiqueta": "2025 · App móvil",
-    "imagen": "",
+    "imagen": "/img/home/portada.png",
     "color": "blanco",
     "plantilla": "home"
   },
