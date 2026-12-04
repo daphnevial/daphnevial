@@ -319,6 +319,8 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .cs-contexto-home > .cs-columna { align-content: stretch; grid-template-rows: 1fr auto; }
 .cs-contexto-home .cs-pantalla-movil .cs-img-natural { width: 190px; }
 .cs-contexto-home > .cs-columna > .card { justify-content: center; }
+.cs-solucion-home { grid-template-columns: auto 1fr; }
+.cs-solucion-home .cs-pantalla-movil .cs-img-natural { width: 220px; }
 .cs-pantalla-movil .cs-img-natural { max-width: 340px; margin: 0 auto; border-radius: 18px; border: 1px solid #E3E6E6; }
 .cs-lista:not(.card) { padding: 0; display: flex; flex-direction: column; gap: 10px; }
 
@@ -350,7 +352,8 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .cs { gap: 72px; }
   .cs-3-1, .cs-2-1, .cs-1-2, .cs-2, .cs-3, .cs-4 { grid-template-columns: 1fr; }
   .cs-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cs-contexto-home { grid-template-columns: 1fr; }
+  .cs-contexto-home, .cs-solucion-home { grid-template-columns: 1fr; }
+  .cs-solucion-home .cs-pantalla-movil .cs-img-natural { width: 100%; max-width: 280px; }
   .cs-contexto-home .cs-pantalla-movil .cs-img-natural { width: 100%; max-width: 280px; }
   .cs-cifras { grid-template-rows: none; }
   .cs-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
