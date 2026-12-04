@@ -6,9 +6,9 @@
   homeAntes: "home-antes.png",
   benchmark: "benchmark.png",
   versionA: "productos.png",
-  versionB: "",
+  versionB: "b-tramites.png",
   homeNuevo: "home-nuevo.png",
-  cuentaVivienda: "",
+  cuentaVivienda: "cuenta-vivienda.png",
   productos: "productos.png",
   beneficios: "beneficios.png",
   ayuda: "ayuda.png"
@@ -191,6 +191,12 @@
       {{ figura(img.versionA, "Versión A · Productos", "cs-pantalla-movil") }}
       {{ figura(img.versionB, "Versión B · Mi Caja", "cs-pantalla-movil") }}
     </div>
+    <p class="cs-lead">La versión B en detalle: el home y las categorías de la pestaña Mi Caja.</p>
+    <div class="cs-grid cs-4 cs-galeria-b">
+      {% for b in [["b-home.png", "Inicio"], ["b-finanzas.png", "Mis Finanzas"], ["b-bienestar.png", "Bienestar"], ["b-turismo.png", "Turismo"]] %}
+      {{ figura(b[0], "Versión B · " + b[1], "cs-pantalla-movil") }}
+      {% endfor %}
+    </div>
     <div class="card card-turquesa cs-pad">
       <span class="kicker celeste">Ganó la versión A, por mayor tasa de éxito</span>
       <ul class="cs-lista">
@@ -228,7 +234,13 @@
         </div>
       </div>
     </div>
-    {{ figura(img.cuentaVivienda, "Componente Cuenta Vivienda") }}
+    <div class="cs-grid cs-1-2 cs-componente">
+      {{ figura(img.cuentaVivienda, "Componente Cuenta Vivienda", "cs-pantalla-movil") }}
+      <div class="card cs-pad">
+        <span class="kicker rojo">Componente Cuenta Vivienda</span>
+        <p class="cs-texto">Para quienes ahorran: muestra el saldo total de la Cuenta Vivienda, con un ícono de ojo para ocultarlo y un acceso directo para depositar.</p>
+      </div>
+    </div>
 
     <h3 class="cs-subtitulo">Nueva navegación principal</h3>
     <div class="cs-grid cs-4">

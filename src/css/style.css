@@ -309,7 +309,11 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .card-turquesa .cs-lista li, .card-turquesa .cs-lista li::before { color: var(--blanco); }
 .cs-lista-oscura li, .cs-lista-oscura li::before { color: var(--tinta) !important; }
 .chips-claros .chip-borde { border-color: #CDD3D3; }
-.cs-grid.cs-3 > .cs-pantalla-movil { align-self: start; }
+.cs-grid.cs-3 > .cs-pantalla-movil, .cs-galeria-b > .cs-pantalla-movil { align-self: start; }
+.cs-pantalla-movil .cs-img-natural { flex-grow: 0; }
+.cs-componente { align-items: stretch; }
+.cs-componente > .card:last-child { justify-content: center; }
+.cs-componente .cs-img-natural { max-width: 260px !important; }
 .cs-solucion-partes, .cs-columna { grid-template-columns: 1fr; align-content: start; }
 .cs-contexto-home { grid-template-columns: auto 1fr; }
 .cs-contexto-home > .cs-columna { align-content: stretch; grid-template-rows: 1fr auto; }
