@@ -3,7 +3,7 @@
     Mientras un nombre esté vacío, se muestra un recuadro con su descripción. -#}
 {%- set img = {
   portada: "",
-  homeAntes: "",
+  homeAntes: "home-antes.png",
   benchmark: "",
   versionA: "",
   versionB: "",
@@ -55,17 +55,19 @@
   <!-- 01 Contexto -->
   <section class="cs-bloque">
     <h2 class="cs-h2"><span class="cs-num">01</span>Contexto</h2>
-    <div class="cs-grid cs-2-1">
-      <div class="card cs-pad">
-        <p class="cs-texto">Caja Los Andes tiene una app donde sus afiliados revisan créditos, licencias médicas, ahorro, beneficios y certificados.</p>
-        <p class="cs-texto muted-texto">La app tenía una interfaz pasiva: no hacía recomendaciones ni se adaptaba a cada persona. Los afiliados la descargaban por necesidades puntuales, como gestionar una licencia médica o revisar un crédito, y después dejaban de usarla.</p>
-      </div>
-      <div class="card card-turquesa cs-pad">
-        <span class="kicker celeste">El encargo</span>
-        <p class="frase">Transformarla en una experiencia más personalizada, útil en el día a día de cada afiliado.</p>
+    <div class="cs-grid cs-1-2 cs-contexto-home">
+      {{ figura(img.homeAntes, "Home antes del rediseño", "cs-pantalla-movil") }}
+      <div class="cs-grid cs-columna">
+        <div class="card cs-pad">
+          <p class="cs-texto">Caja Los Andes tiene una app donde sus afiliados revisan créditos, licencias médicas, ahorro, beneficios y certificados.</p>
+          <p class="cs-texto muted-texto">La app tenía una interfaz pasiva: no hacía recomendaciones ni se adaptaba a cada persona. Los afiliados la descargaban por necesidades puntuales, como gestionar una licencia médica o revisar un crédito, y después dejaban de usarla.</p>
+        </div>
+        <div class="card card-turquesa cs-pad">
+          <span class="kicker celeste">El encargo</span>
+          <p class="frase">Transformarla en una experiencia más personalizada, útil en el día a día de cada afiliado.</p>
+        </div>
       </div>
     </div>
-    {{ figura(img.homeAntes, "Home antes del rediseño") }}
   </section>
 
   <!-- 02 Problema -->
@@ -203,7 +205,7 @@
     <h2 class="cs-h2"><span class="cs-num">06</span>La solución</h2>
     <p class="cs-lead">Un home personalizado, con jerarquía de arriba hacia abajo.</p>
     <div class="cs-grid cs-1-2">
-      {{ figura(img.homeNuevo, "Home nuevo") }}
+      {{ figura(img.homeNuevo, "Home nuevo", "cs-pantalla-movil") }}
       <div class="cs-grid cs-solucion-partes">
         <div class="card cs-pad">
           <span class="cs-mini rojo">Arriba</span>
@@ -244,9 +246,9 @@
     </div>
     <p class="cs-lead">Sucursales salió de la barra inferior y pasó al menú hamburguesa. Las 4 pestañas quedaron para lo que las personas usan a diario, y lo de consulta ocasional pasó a un segundo nivel.</p>
     <div class="cs-grid cs-3">
-      {{ figura(img.productos, "Productos") }}
-      {{ figura(img.beneficios, "Beneficios") }}
-      {{ figura(img.ayuda, "Ayuda") }}
+      {{ figura(img.productos, "Productos", "cs-pantalla-movil") }}
+      {{ figura(img.beneficios, "Beneficios", "cs-pantalla-movil") }}
+      {{ figura(img.ayuda, "Ayuda", "cs-pantalla-movil") }}
     </div>
   </section>
 
