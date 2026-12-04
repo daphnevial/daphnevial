@@ -20,6 +20,8 @@ eleventyComputed:
   {% include "casos/afiliacion.njk" %}
 {% elif caso.plantilla == "bendipet" %}
   {% include "casos/bendipet.njk" %}
+{% elif caso.plantilla == "home" %}
+  {% include "casos/home.njk" %}
 {% else %}
   {% include "secciones/caso.njk" %}
 {% endif %}

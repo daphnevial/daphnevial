@@ -1,0 +1,287 @@
+{#- Caso de estudio: Rediseño del home de la app Caja Los Andes.
+    Imágenes: deja los archivos en src/img/home/ y escribe el nombre en la lista de abajo.
+    Mientras un nombre esté vacío, se muestra un recuadro con su descripción. -#}
+{%- set img = {
+  portada: "",
+  homeAntes: "",
+  benchmark: "",
+  versionA: "",
+  versionB: "",
+  homeNuevo: "",
+  cuentaVivienda: "",
+  productos: "",
+  beneficios: "",
+  ayuda: ""
+} -%}
+{%- macro figura(archivo, texto, clase="") -%}
+<figure class="card cs-material {{ clase }}">
+  {% if archivo %}<div class="cs-img cs-img-natural"><img src="/img/home/{{ archivo }}?v={{ version }}" alt="{{ texto }}" loading="lazy"></div>
+  {% else %}<div class="cs-img"><span>[{{ texto }}]</span></div>{% endif %}
+  <figcaption>{{ texto }}</figcaption>
+</figure>
+{%- endmacro -%}
+
+<div class="cs">
+
+  <!-- Portada -->
+  <section class="cs-bloque">
+    <div class="cs-grid cs-3-1">
+      <div class="card cs-hero">
+        <span class="badge-texto">Caso de estudio · {{ caso.etiqueta }}</span>
+        <h1 class="cs-titulo">Rediseño del home de la app <span class="rojo">Caja Los Andes</span>.</h1>
+        <p class="cs-intro">De una botonera estática a un home personalizado que muestra a cada afiliado lo que necesita saber y hacer.</p>
+      </div>
+      <dl class="card card-oscuro cs-ficha">
+        <dt>Rol</dt><dd>Diseñadora UX/UI (en dupla)</dd>
+        <dt>Año</dt><dd>2025</dd>
+        <dt>Plataforma</dt><dd>App móvil (iOS / Android)</dd>
+        <dt>Herramientas</dt><dd>Figma, Maze</dd>
+      </dl>
+    </div>
+    <div class="cs-grid cs-3-1">
+      <div class="card card-turquesa cs-portada">
+        {% if img.portada %}<div class="cs-img cs-img-portada"><img src="/img/home/{{ img.portada }}?v={{ version }}" alt="Home nuevo de la app"></div>
+        {% else %}<div class="cs-img cs-img-portada"><span>[Portada del caso]</span></div>{% endif %}
+      </div>
+      <div class="card card-rojo cs-pad cs-resultado-portada">
+        <span class="kicker">Resultado</span>
+        <span class="cs-resultado-num">3.4 → 3.8</span>
+        <p>Puntaje en App Store a los dos meses del lanzamiento.</p>
+      </div>
+    </div>
+    <p class="cs-metodos">Benchmark · Análisis de métricas y comentarios de la App Store · Card sorting con stakeholders · Test comparativo de prototipos (Maze + pruebas moderadas)</p>
+  </section>
+
+  <!-- 01 Contexto -->
+  <section class="cs-bloque">
+    <h2 class="cs-h2"><span class="cs-num">01</span>Contexto</h2>
+    <div class="cs-grid cs-2-1">
+      <div class="card cs-pad">
+        <p class="cs-texto">Caja Los Andes tiene una app donde sus afiliados revisan créditos, licencias médicas, ahorro, beneficios y certificados.</p>
+        <p class="cs-texto muted-texto">La app tenía una interfaz pasiva: no hacía recomendaciones ni se adaptaba a cada persona. Los afiliados la descargaban por necesidades puntuales, como gestionar una licencia médica o revisar un crédito, y después dejaban de usarla.</p>
+      </div>
+      <div class="card card-turquesa cs-pad">
+        <span class="kicker celeste">El encargo</span>
+        <p class="frase">Transformarla en una experiencia más personalizada, útil en el día a día de cada afiliado.</p>
+      </div>
+    </div>
+    {{ figura(img.homeAntes, "Home antes del rediseño") }}
+  </section>
+
+  <!-- 02 Problema -->
+  <section class="cs-bloque">
+    <h2 class="cs-h2"><span class="cs-num">02</span>El problema</h2>
+    <p class="cs-lead">El home era estático: un carrusel publicitario arriba y una botonera de accesos, igual para todas las personas.</p>
+    <div class="cs-grid cs-3">
+      {% for p in [
+        ["No mostraba la situación de cada usuario", "Para saber si tenía una cuota pendiente o cómo iba su ahorro, la persona tenía que entrar a buscarlo."],
+        ["No promovía la autogestión", "No había alertas ni llamados a la acción relacionados con sus trámites."],
+        ["Mezclaba todo", "En la botonera convivían productos, beneficios repetidos (“Beneficios destacados” y “+Beneficios”) y trámites, sin un orden claro."]
+      ] %}
+      <div class="card cs-pad cs-hallazgo">
+        <span class="cs-hallazgo-num">{{ loop.index }}</span>
+        <h3>{{ p[0] }}</h3>
+        <p>{{ p[1] }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- 03 Objetivos -->
+  <section class="cs-bloque">
+    <h2 class="cs-h2"><span class="cs-num">03</span>Objetivos</h2>
+    <div class="cs-grid cs-2">
+      <div class="card cs-pad">
+        <span class="kicker rojo">Para las personas</span>
+        <ul class="cs-lista">
+          <li>Ver de un vistazo lo importante de su relación con la Caja.</li>
+          <li>Resolver sus trámites de forma autónoma.</li>
+        </ul>
+      </div>
+      <div class="card card-rojo cs-pad">
+        <span class="kicker">Para el negocio</span>
+        <ul class="cs-lista cs-lista-oscura">
+          <li>Aumentar la venta de créditos.</li>
+          <li>Dar a marketing un espacio propio y flexible para sus campañas.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Mi rol -->
+  <section class="cs-bloque">
+    <h2 class="cs-h2"><span class="cs-num">04</span>Mi rol</h2>
+    <div class="cs-grid cs-1-2">
+      <div class="card card-oscuro cs-pad">
+        <span class="kicker celeste">Diseñadora UX/UI en dupla</span>
+        <p class="frase">Diseñé la versión A del test: la ganadora y la que se lanzó.</p>
+      </div>
+      <div class="card cs-pad">
+        <p class="cs-texto">Hicimos juntos el benchmark, el análisis y el diseño de los componentes.</p>
+        <p class="cs-texto muted-texto">Para el test comparativo, cada uno diseñó una propuesta de navegación.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Proceso -->
+  <section class="cs-bloque">
+    <h2 class="cs-h2"><span class="cs-num">05</span>Proceso</h2>
+
+    <h3 class="cs-subtitulo"><span class="rojo">1</span> Benchmark</h3>
+    <div class="cs-grid cs-2-1">
+      <div class="card cs-pad">
+        <p class="cs-texto">En diciembre de 2024 analizamos apps multiproducto y financieras de distintos mercados.</p>
+        <div class="chips chips-claros">
+          {% for a in ["Rappi", "Minu", "Maya", "B100", "Revolut", "Nubank"] %}<span class="chip-borde">{{ a }}</span>{% endfor %}
+        </div>
+      </div>
+      <div class="card card-oscuro cs-pad">
+        <span class="kicker celeste">Criterios</span>
+        <p class="cs-texto-claro">Personalización · Interacción y usabilidad · Integración de servicios · Experiencia emocional</p>
+      </div>
+    </div>
+    <div class="card cs-pad">
+      <table class="cs-tabla">
+        <thead><tr><th scope="col">Hallazgo</th><th scope="col">Cómo lo llevamos al diseño</th></tr></thead>
+        <tbody>
+          {% for h in [
+            ["Alertas personalizadas (licencias, pagos pendientes)", "Notificaciones importantes en la parte superior del home"],
+            ["Un inicio adaptado a cada persona (como en Revolut)", "Sección “Tu resumen” con ahorro, crédito y preaprobado"],
+            ["Navegación modular por categorías (como en Maya)", "Inspiró la versión B del test"]
+          ] %}
+          <tr><th scope="row">{{ h[0] }}</th><td>{{ h[1] }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {{ figura(img.benchmark, "Tabla comparativa del benchmark") }}
+
+    <div class="cs-grid cs-3 cs-proceso-pasos">
+      <div class="card cs-pad">
+        <span class="cs-mini rojo">2</span>
+        <h3>Métricas y comentarios de la App Store</h3>
+        <p class="cs-paso-detalle">Revisamos las métricas de uso y los comentarios en la tienda para identificar en qué trámites las personas tenían más fricciones para completarlos o revisarlos.</p>
+      </div>
+      <div class="card cs-pad">
+        <span class="cs-mini rojo">3</span>
+        <h3>Card sorting con stakeholders</h3>
+        <p class="cs-paso-detalle">Reorganizamos el contenido de la app con las áreas del negocio. De ahí salió una nueva navegación principal de 4 secciones: Inicio, Productos, Beneficios y Ayuda.</p>
+      </div>
+      <div class="card cs-pad">
+        <span class="cs-mini rojo">4</span>
+        <h3>Priorización</h3>
+        <p class="cs-paso-detalle">Cruzamos las fricciones de los usuarios con los objetivos del negocio para decidir qué iba en el home y en qué orden.</p>
+      </div>
+    </div>
+
+    <h3 class="cs-subtitulo"><span class="rojo">5</span> Test comparativo de prototipos</h3>
+    <p class="cs-lead">Diseñamos dos propuestas de navegación y las probamos con usuarios. Usamos Maze para medir la tasa de éxito en tareas y pruebas moderadas para entender el porqué de sus decisiones.</p>
+    <div class="card cs-pad">
+      <table class="cs-tabla cs-tabla-3">
+        <thead><tr><th scope="col"></th><th scope="col">Versión A — “Productos” (mi propuesta)</th><th scope="col">Versión B — “Mi Caja”</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Estructura</th><td class="cs-td-fuerte">Grilla con todos los productos a un toque</td><td>Productos agrupados por necesidad: Trámites, Finanzas, Bienestar y Turismo</td></tr>
+          <tr><th scope="row">Niveles</th><td class="cs-td-fuerte">1</td><td>2 (categoría → producto)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cs-grid cs-2">
+      {{ figura(img.versionA, "Versión A · Productos") }}
+      {{ figura(img.versionB, "Versión B · Mi Caja") }}
+    </div>
+    <div class="card card-turquesa cs-pad">
+      <span class="kicker celeste">Ganó la versión A, por mayor tasa de éxito</span>
+      <ul class="cs-lista">
+        <li>Requería menos pasos.</li>
+        <li>Su estructura era cercana a la botonera que los usuarios ya conocían, lo que permitía un cambio profundo en el home sin que perdieran sus puntos de referencia.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 06 Solución -->
+  <section class="cs-bloque">
+    <h2 class="cs-h2"><span class="cs-num">06</span>La solución</h2>
+    <p class="cs-lead">Un home personalizado, con jerarquía de arriba hacia abajo.</p>
+    <div class="cs-grid cs-1-2">
+      {{ figura(img.homeNuevo, "Home nuevo") }}
+      <div class="cs-grid cs-solucion-partes">
+        <div class="card cs-pad">
+          <span class="cs-mini rojo">Arriba</span>
+          <h3>Notificaciones importantes</h3>
+          <p class="cs-paso-detalle">Alertas accionables según la situación de cada persona, como una cuota pendiente del crédito o una licencia detenida por falta de requisitos.</p>
+        </div>
+        <div class="card card-turquesa cs-pad">
+          <span class="cs-mini celeste">Al centro</span>
+          <h3>Tu resumen / Productos destacados</h3>
+          <ul class="cs-lista">
+            <li>Si ahorra, ve su Cuenta Vivienda con el saldo total y un ícono de ojo para ocultarlo.</li>
+            <li>Si tiene un crédito, ve sus cuotas pendientes.</li>
+            <li>Si no lo tiene, ve su crédito preaprobado con el monto disponible.</li>
+          </ul>
+        </div>
+        <div class="card cs-pad">
+          <span class="cs-mini rojo">Abajo</span>
+          <h3>Espacio comercial</h3>
+          <p class="cs-paso-detalle">Publicidad de Tapp y un módulo flexible que marketing administra para sus campañas.</p>
+        </div>
+      </div>
+    </div>
+    {{ figura(img.cuentaVivienda, "Componente Cuenta Vivienda") }}
+
+    <h3 class="cs-subtitulo">Nueva navegación principal</h3>
+    <div class="cs-grid cs-4">
+      {% for n in [
+        ["Inicio", "El resumen personalizado."],
+        ["Productos", "Lo transaccional: créditos, licencias, ahorro, seguros, certificados, asignación familiar y turismo."],
+        ["Beneficios", "Lo comercial, ordenado por turismo, categorías y recomendaciones."],
+        ["Ayuda", "Centro de ayuda, call center y redes sociales."]
+      ] %}
+      <div class="card cs-usuario{% if loop.first %} card-turquesa{% endif %}">
+        <h3>{{ n[0] }}</h3>
+        <p>{{ n[1] }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="cs-lead">Sucursales salió de la barra inferior y pasó al menú hamburguesa. Las 4 pestañas quedaron para lo que las personas usan a diario, y lo de consulta ocasional pasó a un segundo nivel.</p>
+    <div class="cs-grid cs-3">
+      {{ figura(img.productos, "Productos") }}
+      {{ figura(img.beneficios, "Beneficios") }}
+      {{ figura(img.ayuda, "Ayuda") }}
+    </div>
+  </section>
+
+  <!-- 07 Resultados -->
+  <section class="cs-bloque">
+    <h2 class="cs-h2"><span class="cs-num">07</span>Resultados</h2>
+    <p class="cs-lead">Puntaje de la app en la App Store.</p>
+    <div class="cs-grid cs-3">
+      <div class="card cs-cifra"><span class="cs-cifra-num">3.4</span><span>antes del lanzamiento</span></div>
+      <div class="card card-oscuro cs-cifra"><span class="cs-cifra-num">2.8</span><span>justo después del lanzamiento</span></div>
+      <div class="card card-rojo cs-cifra"><span class="cs-cifra-num">3.8</span><span>dos meses después</span></div>
+    </div>
+    <div class="card cs-pad">
+      <p class="cs-texto">La baja inicial la interpretamos como resistencia al cambio: las personas estaban acostumbradas a la botonera y necesitaron una curva de aprendizaje.</p>
+      <p class="cs-texto muted-texto">Una vez que se familiarizaron con el nuevo modelo, el puntaje subió hasta superar el original.</p>
+    </div>
+  </section>
+
+  <!-- Aprendizajes -->
+  <section class="cs-bloque">
+    <h2 class="cs-h2">Aprendizajes</h2>
+    <div class="cs-grid cs-2">
+      {% for a in [
+        ["Las tendencias se validan con los usuarios", "El benchmark apuntaba a organizar por categorías, pero en el test ganó la grilla simple. Los afiliados de una caja de compensación no se comportan como los usuarios de una fintech, y la evidencia con usuarios reales pesó más que la tendencia."],
+        ["Un rediseño se mide en el tiempo, no el día del lanzamiento", "La baja inicial era esperable. Lo importante fue sostener la decisión mientras las métricas mostraban la recuperación."],
+        ["Los cambios grandes necesitan una transición", "Cuando las personas tienen hábitos muy marcados, conviene planificar cómo acompañarlas: comunicar el cambio, guiar la primera visita o mantener algún acceso conocido por un tiempo."],
+        ["Personalizar alinea a usuarios y negocio", "El home personalizado permitió que lo que necesita la persona (saber su estado y autogestionarse) y lo que necesita el negocio (vender créditos) convivieran en vez de competir por el mismo espacio."]
+      ] %}
+      <div class="card cs-pad cs-hallazgo{% if loop.index == 4 %} card-turquesa{% endif %}">
+        <span class="cs-hallazgo-num">{{ loop.index }}</span>
+        <h3>{{ a[0] }}</h3>
+        <p>{{ a[1] }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+</div>

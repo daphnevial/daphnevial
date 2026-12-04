@@ -301,6 +301,17 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .cs-siguiente-titulo { font-size: 22px; font-weight: 700; }
 .cs-siguiente .card:hover { transform: translateY(-2px); }
 
+/* Caso Home app */
+.cs-subtitulo { margin: 24px 0 0; font-size: 26px !important; font-weight: 900 !important; letter-spacing: -0.01em; display: flex; gap: 10px; }
+.cs-resultado-portada { justify-content: center; }
+.card-rojo .cs-resultado-num { color: var(--tinta); }
+.cs-resultado-portada p { font-size: 15px; line-height: 1.5; }
+.card-turquesa .cs-lista li, .card-turquesa .cs-lista li::before { color: var(--blanco); }
+.cs-lista-oscura li, .cs-lista-oscura li::before { color: var(--tinta) !important; }
+.chips-claros .chip-borde { border-color: #CDD3D3; }
+.cs-solucion-partes { grid-template-columns: 1fr; }
+.cs-lista:not(.card) { padding: 0; display: flex; flex-direction: column; gap: 10px; }
+
 /* Caso Afiliación */
 .cs-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .cs-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }

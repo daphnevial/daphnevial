@@ -55,12 +55,12 @@
     "plantilla": "bendipet"
   },
   {
-    "slug": "caso-4",
-    "nombre": "Caso en construcción",
-    "etiqueta": "",
+    "slug": "home-app",
+    "nombre": "Rediseño del home de la app",
+    "etiqueta": "2025 · App móvil",
     "imagen": "",
     "color": "blanco",
-    "enConstruccion": true
+    "plantilla": "home"
   },
   {
     "slug": "caso-5",

@@ -3,7 +3,7 @@
   <div class="imagen {{ 'imagen-grande' if grande else 'imagen-chica' }}">
     {%- if p.imagen %}<img src="{{ p.imagen }}?v={{ version }}" alt="{{ p.nombre }}">
     {%- elif p.enConstruccion %}En construcción
-    {%- else %}[Imagen]{% endif -%}
+    {%- else %}Imagen pendiente{% endif -%}
   </div>
   <span class="{{ 'proyecto-nombre-grande' if grande else 'proyecto-nombre' }}">{{ p.nombre }}{% if not p.enConstruccion %} →{% endif %}</span>
 {%- endmacro -%}
