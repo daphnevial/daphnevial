@@ -375,3 +375,4 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 .cs-ficha dd a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .cs-ficha dd a:hover { color: var(--turquesa-texto); }
+.cs-etiqueta-texto { align-self: flex-start; font-size: 12px; font-weight: 700; color: var(--sobre-oscuro, inherit); }
