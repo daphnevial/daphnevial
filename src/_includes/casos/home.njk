@@ -116,13 +116,33 @@
     <div class="cs-grid cs-1-2">
       <div class="card card-oscuro cs-pad">
         <span class="kicker celeste">Diseñadora UX/UI en dupla</span>
-        <p class="frase">Diseñé la versión A del test: la ganadora y la que se lanzó.</p>
+        <p class="frase">Trabajé en dupla con otro diseñador, junto a stakeholders y desarrollo.</p>
+        <span class="cs-nota">Tuve mayor participación en la versión A: la ganadora del test y la que se lanzó.</span>
       </div>
-      <div class="card cs-pad">
-        <p class="cs-texto">Hicimos juntos el benchmark, el análisis y el diseño de los componentes.</p>
-        <p class="cs-texto muted-texto">Para el test comparativo, cada uno diseñó una propuesta de navegación.</p>
-      </div>
+      <ul class="card cs-pad cs-lista">
+        <li><strong>Hice el benchmark</strong> de 6 apps multiproducto y financieras, para ver cómo organizaban sus productos y su navegación.</li>
+        <li><strong>Tuve mayor participación en el diseño de la versión A,</strong> la propuesta “Productos”; mi dupla, en la versión B.</li>
+        <li><strong>Escribí el guion del test comparativo</strong> y refinamos juntos la versión final con mi dupla.</li>
+        <li><strong>Bajé los resultados del test a un informe</strong> para compartir los hallazgos.</li>
+        <li><strong>Hicimos en dupla los cambios posteriores al test</strong> e iteramos juntos los componentes, refinándolos hasta llegar al resultado final. Una persona del equipo de Design System los auditó para asegurar que estuvieran bien construidos.</li>
+        <li><strong>Trabajé con stakeholders y con desarrollo</strong> durante el proyecto.</li>
+      </ul>
     </div>
+    <ol class="cs-grid cs-5 cs-pasos">
+      {% for p in [
+        ["Benchmark", "6 apps multiproducto y financieras"],
+        ["Versión A", "Mayor participación en su diseño"],
+        ["Test comparativo", "Guion e informe de resultados"],
+        ["Ajustes en dupla", "Cambios después del test"],
+        ["Componentes", "Iterados en dupla y auditados por DS"]
+      ] %}
+      <li class="card cs-paso">
+        <span class="cs-mini rojo">Paso {{ loop.index }}</span>
+        <span class="cs-paso-nombre">{{ p[0] }}</span>
+        <span class="cs-paso-detalle">{{ p[1] }}</span>
+      </li>
+      {% endfor %}
+    </ol>
   </section>
 
   <!-- 05 Proceso -->
