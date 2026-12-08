@@ -66,7 +66,7 @@
         <span class="cs-nota">Trabajo junto al socio fundador.</span>
       </div>
       <ul class="card cs-pad cs-lista">
-        <li><strong>Diseñé una encuesta de alrededor de 14 preguntas</strong> para caracterizar a los socios según su relación con la tecnología.</li>
+        <li><strong>Diseñé una encuesta de 15 preguntas</strong> para caracterizar a los socios según su relación con la tecnología y decidir qué servicios construir juntos.</li>
         <li><strong>Hicimos un moodboard con el socio fundador</strong> para definir el universo visual de la marca.</li>
         <li><strong>Estoy haciendo un benchmark de logos</strong> de otras cooperativas tecnológicas.</li>
       </ul>
@@ -79,7 +79,7 @@
     <p class="cs-lead">El proyecto recién empieza. Estas son las etapas y en qué punto está cada una.</p>
     <ol class="cs-grid cs-4 cs-pasos">
       {% for p in [
-        ["Encuesta a los socios", "Caracterizar su uso de la tecnología", "Hecho"],
+        ["Encuesta a los socios", "15 preguntas para caracterizarlos", "Diseñada"],
         ["Moodboard", "Universo visual, con el socio fundador", "Hecho"],
         ["Benchmark de logos", "Cooperativas tecnológicas", "En curso"],
         ["Logo", "Primera propuesta de identidad", "Próximo"]
@@ -91,6 +91,36 @@
       </li>
       {% endfor %}
     </ol>
+    <h3 class="cs-subtitulo">Encuesta de caracterización</h3>
+    <p class="cs-lead">15 preguntas, unos 10 minutos. El objetivo: conocer quiénes son los socios, con qué herramientas trabajan y qué cosas del mundo digital les ayudan o les complican, para decidir qué servicios construir juntos como cooperativa.</p>
+    <div class="cs-grid cs-4">
+      {% for g in [
+        ["Perfil", "3 preguntas", "Edad, lugar donde vive y calidad de su conexión a internet."],
+        ["Quehacer y comunidad", "5 preguntas", "Profesión, proyectos personales, pasatiempos, ganas de colaborar y qué podría enseñar a otros socios."],
+        ["Herramientas", "5 preguntas", "Equipos y herramientas que usa, su relación con la tecnología, la herramienta indispensable y los servicios digitales que paga."],
+        ["espacio", "2 preguntas", "Qué mejoraría de la app de escritorio de la cooperativa y qué lo haría usarla más seguido."]
+      ] %}
+      <div class="card cs-pad cs-hallazgo{% if loop.index == 3 %} card-turquesa{% endif %}">
+        <span class="cs-mini {{ 'celeste' if loop.index == 3 else 'rojo' }}">{{ g[1] }}</span>
+        <h3>{{ g[0] }}</h3>
+        <p>{{ g[2] }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="card card-oscuro cs-pad">
+      <span class="kicker celeste">Pregunta clave · ¿Cómo describirías tu relación con la tecnología?</span>
+      <ol class="cs-grid cs-4 cs-escala">
+        {% for n in [
+          "Uso lo básico: redes sociales, mensajería y correo.",
+          "Uso programas para hacer mis tareas sin ayuda.",
+          "Configuro mis herramientas y resuelvo problemas técnicos por mi cuenta.",
+          "Creo o diseño tecnología y entiendo cómo funciona, lo que me permite repararla o adaptarla."
+        ] %}
+        <li><span class="cs-escala-num">{{ loop.index }}</span><span>{{ n }}</span></li>
+        {% endfor %}
+      </ol>
+    </div>
+
     <h3 class="cs-subtitulo">Moodboard</h3>
     <p class="cs-lead">Tecnología hecha a mano y abierta: computadores caseros, hardware de radio, sintetizadores modulares y salas de cómputo de los años 70, en tonos crema, naranja y turquesa.</p>
     <figure class="card cs-material">
@@ -105,7 +135,7 @@
     <div class="card card-oscuro cs-pad">
       <span class="kicker celeste">Próximas etapas</span>
       <div class="chips">
-        {% for e in ["Analizar los resultados de la encuesta", "Terminar el benchmark de logos", "Explorar propuestas de logo", "Validar la identidad con los socios"] %}<span class="chip-borde">{{ e }}</span>{% endfor %}
+        {% for e in ["Enviar la encuesta y analizar los resultados", "Terminar el benchmark de logos", "Explorar propuestas de logo", "Validar la identidad con los socios"] %}<span class="chip-borde">{{ e }}</span>{% endfor %}
       </div>
     </div>
     <div class="card card-turquesa cs-pad">
