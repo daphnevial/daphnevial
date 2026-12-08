@@ -17,7 +17,7 @@
       <dl class="card card-oscuro cs-ficha">
         <dt>Rol</dt><dd>Diseñadora UX/UI: research, UI y pruebas con usuarios</dd>
         <dt>Plataforma</dt><dd>Web desktop (Sucursal Virtual Empresas / Mi Portal Empresa), para pymes</dd>
-        <dt>Equipo</dt><dd>3 personas</dd>
+        <dt>Equipo</dt><dd>3 diseñadores</dd>
         <dt>Herramientas</dt><dd>Figma, Design System federado, Maze, Looker Studio</dd>
       </dl>
     </div>
@@ -104,23 +104,22 @@
     <div class="cs-grid cs-1-2">
       <div class="card card-oscuro cs-pad">
         <span class="kicker celeste">Diseñadora UX/UI</span>
-        <p class="frase">Me encargué del research, el diseño de la interfaz y las pruebas con usuarios.</p>
-        <span class="cs-nota">En un equipo de 3 personas.</span>
+        <p class="frase">Éramos 3 diseñadores y nos repartimos el trabajo.</p>
+        <span class="cs-nota">Yo me encargué del benchmark, los wireframes y el paso 3 en alta fidelidad.</span>
       </div>
       <ul class="card cs-pad cs-lista">
-        <li><strong>Investigué el punto de partida:</strong> benchmark de Mutual de Seguridad y ACHS, y análisis en Looker Studio de dónde abandonaban las empresas el flujo existente.</li>
-        <li><strong>Diseñé el flujo web de 5 pasos</strong> y la pantalla de confirmación, usando el Design System federado.</li>
-        <li><strong>Probé el prototipo con usuarios:</strong> testeo de guerrilla con pymes de Barrio Italia, pruebas moderadas y pruebas no moderadas en Maze.</li>
-        <li><strong>Iteré el diseño con los resultados,</strong> como la validación de que las pymes confiaban en una IA para revisar sus documentos.</li>
+        <li><strong>Hice el benchmark</strong> de Mutual de Seguridad y ACHS, para entender cómo otras instituciones digitalizaron un trámite parecido.</li>
+        <li><strong>Diseñé los wireframes de baja fidelidad</strong> del flujo de afiliación.</li>
+        <li><strong>Diseñé las iteraciones de los wireframes</strong> antes de pasar a alta fidelidad.</li>
+        <li><strong>Diseñé en alta fidelidad el paso 3, Carga de documentos,</strong> porque era quien mejor conocía la lógica de la documentación.</li>
       </ul>
     </div>
-    <ol class="cs-grid cs-5 cs-pasos">
+    <ol class="cs-grid cs-4 cs-pasos">
       {% for p in [
-        ["Benchmark", "Cómo otras instituciones digitalizaron el trámite"],
-        ["Datos de uso", "Dónde abandonaban en Looker Studio"],
-        ["Diseño del flujo", "5 pasos y confirmación en Figma"],
-        ["Pruebas con usuarios", "Guerrilla, moderadas y en Maze"],
-        ["Iteración", "Ajustes según lo observado"]
+        ["Benchmark", "Mutual de Seguridad y ACHS"],
+        ["Wireframes", "Baja fidelidad del flujo completo"],
+        ["Iteraciones", "Nuevas versiones de los wireframes"],
+        ["Alta fidelidad", "Paso 3: Carga de documentos"]
       ] %}
       <li class="card cs-paso">
         <span class="cs-mini rojo">Paso {{ loop.index }}</span>
