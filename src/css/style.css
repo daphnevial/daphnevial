@@ -391,3 +391,7 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .cs-escala li { display: flex; flex-direction: column; gap: 8px; color: var(--sobre-oscuro); font-size: 15px; line-height: 1.45; }
 .cs-escala-num { font-size: 32px; font-weight: 900; line-height: 1; color: var(--celeste); }
 .proyecto-nota { font-weight: 400; opacity: 0.85; }
+.card-turquesa .chip-borde { border-color: rgba(255, 255, 255, 0.6); }
+.cs-bau { gap: 16px; }
+@media (max-width: 720px) { .cs-siguiente { grid-template-columns: 1fr; } }
+.cs-siguiente .card { min-width: 0; overflow-wrap: anywhere; }
