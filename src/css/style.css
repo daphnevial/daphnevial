@@ -382,3 +382,7 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .card-rojo { background: var(--turquesa-palido); color: var(--tinta); }
 .card-rojo .imagen-chica { background: #C9E8EC; color: var(--turquesa-texto); }
 .contacto-link.card-rojo { background: var(--rojo); color: var(--sobre-mostaza); }
+/* Sobre turquesa oscuro: acentos en turquesa claro en vez de mostaza */
+.card-oscuro { --celeste: #A8E0E7; --turquesa-profundo: #A8E0E7; }
+.card-oscuro .rojo, .card-oscuro .cs-canales-num, .card-oscuro .cs-resultado-num,
+.card-oscuro cite, .card-oscuro .cs-hallazgo-num, .card-oscuro .badge-texto { color: #A8E0E7; }
