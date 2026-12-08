@@ -98,9 +98,42 @@
     </div>
   </section>
 
-  <!-- 04 Discovery -->
+  <!-- 04 Mi rol -->
   <section class="cs-bloque">
-    <h2 class="cs-h2"><span class="cs-num">04</span>Discovery</h2>
+    <h2 class="cs-h2"><span class="cs-num">04</span>Mi rol</h2>
+    <div class="cs-grid cs-1-2">
+      <div class="card card-oscuro cs-pad">
+        <span class="kicker celeste">Diseñadora UX/UI</span>
+        <p class="frase">Me encargué del research, el diseño de la interfaz y las pruebas con usuarios.</p>
+        <span class="cs-nota">En un equipo de 3 personas.</span>
+      </div>
+      <ul class="card cs-pad cs-lista">
+        <li><strong>Investigué el punto de partida:</strong> benchmark de Mutual de Seguridad y ACHS, y análisis en Looker Studio de dónde abandonaban las empresas el flujo existente.</li>
+        <li><strong>Diseñé el flujo web de 5 pasos</strong> y la pantalla de confirmación, usando el Design System federado.</li>
+        <li><strong>Probé el prototipo con usuarios:</strong> testeo de guerrilla con pymes de Barrio Italia, pruebas moderadas y pruebas no moderadas en Maze.</li>
+        <li><strong>Iteré el diseño con los resultados,</strong> como la validación de que las pymes confiaban en una IA para revisar sus documentos.</li>
+      </ul>
+    </div>
+    <ol class="cs-grid cs-5 cs-pasos">
+      {% for p in [
+        ["Benchmark", "Cómo otras instituciones digitalizaron el trámite"],
+        ["Datos de uso", "Dónde abandonaban en Looker Studio"],
+        ["Diseño del flujo", "5 pasos y confirmación en Figma"],
+        ["Pruebas con usuarios", "Guerrilla, moderadas y en Maze"],
+        ["Iteración", "Ajustes según lo observado"]
+      ] %}
+      <li class="card cs-paso">
+        <span class="cs-mini rojo">Paso {{ loop.index }}</span>
+        <span class="cs-paso-nombre">{{ p[0] }}</span>
+        <span class="cs-paso-detalle">{{ p[1] }}</span>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <!-- 05 Discovery -->
+  <section class="cs-bloque">
+    <h2 class="cs-h2"><span class="cs-num">05</span>Discovery</h2>
     <p class="cs-lead">Partimos mirando cómo resolvían la afiliación otras instituciones, y combinamos datos de uso con pruebas en terreno para validar las ideas.</p>
     <div class="cs-grid cs-5">
       {% for m in [
@@ -131,9 +164,9 @@
     </div>
   </section>
 
-  <!-- 05 La solución -->
+  <!-- 06 La solución -->
   <section class="cs-bloque">
-    <h2 class="cs-h2"><span class="cs-num">05</span>La solución</h2>
+    <h2 class="cs-h2"><span class="cs-num">06</span>La solución</h2>
     <p class="cs-lead">Un flujo web de 5 pasos que guarda el avance, explica cada requisito y termina mostrando qué pasará con la solicitud.</p>
     {% for s in [
       ["paso1.png", "Paso 1", "Información del solicitante", "Datos de quien hace el trámite. El texto explica por qué los contactos importan: por ahí llegará todo el seguimiento."],
