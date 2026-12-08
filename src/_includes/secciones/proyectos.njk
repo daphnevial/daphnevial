@@ -5,7 +5,7 @@
     {%- elif p.enConstruccion %}En construcción
     {%- else %}Imagen pendiente{% endif -%}
   </div>
-  <span class="{{ 'proyecto-nombre-grande' if grande else 'proyecto-nombre' }}">{{ p.nombre }}{% if not p.enConstruccion %} →{% endif %}</span>
+  <span class="{{ 'proyecto-nombre-grande' if grande else 'proyecto-nombre' }}">{{ p.nombre }}{% if p.nota %} <span class="proyecto-nota">({{ p.nota }})</span>{% endif %}{% if not p.enConstruccion %} →{% endif %}</span>
 {%- endmacro -%}
 <section id="proyectos" class="seccion">
   <div class="seccion-cabecera">
