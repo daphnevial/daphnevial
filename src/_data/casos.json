@@ -63,11 +63,11 @@
     "plantilla": "home"
   },
   {
-    "slug": "caso-5",
-    "nombre": "Caso en construcción",
-    "etiqueta": "",
-    "imagen": "",
+    "slug": "tecnocooperativa",
+    "nombre": "Tecnocooperativa",
+    "etiqueta": "En curso · Identidad y research",
+    "imagen": "/img/tecnocooperativa/moodboard.png",
     "color": "turquesa",
-    "enConstruccion": true
+    "plantilla": "tecnocooperativa"
   }
 ]

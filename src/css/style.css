@@ -386,3 +386,4 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .card-oscuro { --celeste: #A8E0E7; --turquesa-profundo: #A8E0E7; }
 .card-oscuro .rojo, .card-oscuro .cs-canales-num, .card-oscuro .cs-resultado-num,
 .card-oscuro cite, .card-oscuro .cs-hallazgo-num, .card-oscuro .badge-texto { color: #A8E0E7; }
+.card-turquesa .cs-paso-detalle, .card-turquesa .cs-paso-nombre { color: #FFFFFF; }

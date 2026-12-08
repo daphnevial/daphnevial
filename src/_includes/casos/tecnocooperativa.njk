@@ -1,0 +1,113 @@
+{#- Caso de estudio: Tecnocooperativa (caso en curso, se actualiza en tiempo real).
+    Imágenes en src/img/tecnocooperativa/. -#}
+<div class="cs">
+
+  <!-- Portada -->
+  <section class="cs-bloque">
+    <div class="cs-grid cs-3-1">
+      <div class="card cs-hero">
+        <span class="badge-texto">Caso de estudio · {{ caso.etiqueta }}</span>
+        <h1 class="cs-titulo">Tecnocooperativa: diseñar un <span class="rojo">espacio público digital</span>.</h1>
+        <p class="cs-intro">Una cooperativa digital en formación que busca soberanía tecnológica: que cada persona tenga un espacio propio en internet y control sobre sus datos. Este caso lo voy documentando en tiempo real, mientras el proyecto avanza junto a los socios.</p>
+      </div>
+      <dl class="card card-oscuro cs-ficha">
+        <dt>Estado</dt><dd>En curso · caso documentado en tiempo real</dd>
+        <dt>Rol</dt><dd>Diseñadora UX/UI · socia</dd>
+        <dt>Equipo</dt><dd>Junto al socio fundador y los socios de la cooperativa</dd>
+        <dt>Sitio</dt><dd><a href="https://tecnocooperativa.cl/" target="_blank" rel="noopener">tecnocooperativa.cl</a></dd>
+      </dl>
+    </div>
+    <div class="card card-turquesa cs-portada">
+      <div class="cs-img cs-img-portada"><img src="/img/tecnocooperativa/moodboard.png?v={{ version }}" alt="Moodboard de Tecnocooperativa"></div>
+    </div>
+  </section>
+
+  <!-- 01 Contexto -->
+  <section class="cs-bloque">
+    <h2 class="cs-h2"><span class="cs-num">01</span>Contexto</h2>
+    <p class="cs-lead">Tecnocooperativa da a cada socio un espacio propio en internet, una identidad que es suya y aplicaciones que trabajan sobre sus datos sin quedárselos.</p>
+    <div class="cs-grid cs-3">
+      {% for c in [
+        ["Tu Pod", "Tu espacio personal en internet: ahí viven tus documentos, notas y música, y tú decides quién los ve."],
+        ["Tu WebID", "Una sola identidad para entrar a todas las aplicaciones, sin crear una cuenta en cada una."],
+        ["Tus aplicaciones", "Herramientas que leen y guardan en tu Pod. Si dejas de usar una, tus datos siguen ahí."]
+      ] %}
+      <div class="card cs-pad cs-hallazgo{% if loop.index == 2 %} card-turquesa{% endif %}">
+        <span class="cs-hallazgo-num">{{ loop.index }}</span>
+        <h3>{{ c[0] }}</h3>
+        <p>{{ c[1] }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- 02 El problema -->
+  <section class="cs-bloque">
+    <h2 class="cs-h2"><span class="cs-num">02</span>El problema</h2>
+    <div class="cs-grid cs-2-1">
+      <div class="card cs-pad">
+        <p class="cs-texto">Hay poca soberanía tecnológica en el mundo: la mayoría de las personas guarda su información en plataformas que no controla y que se quedan con sus datos.</p>
+        <p class="cs-texto muted-texto">Tecnocooperativa busca ser una alternativa 100% transparente, construida y gobernada por sus propios socios.</p>
+      </div>
+      <div class="card card-oscuro cs-pad">
+        <span class="kicker celeste">Usuarios hoy</span>
+        <p class="frase">Los 6 socios que estamos formando la cooperativa.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Mi rol -->
+  <section class="cs-bloque">
+    <h2 class="cs-h2"><span class="cs-num">03</span>Mi rol</h2>
+    <div class="cs-grid cs-1-2">
+      <div class="card card-oscuro cs-pad">
+        <span class="kicker celeste">Diseñadora UX/UI</span>
+        <p class="frase">Me encargo del research con los socios y de la creación de la identidad.</p>
+        <span class="cs-nota">Trabajo junto al socio fundador.</span>
+      </div>
+      <ul class="card cs-pad cs-lista">
+        <li><strong>Diseñé una encuesta de alrededor de 14 preguntas</strong> para caracterizar a los socios según su relación con la tecnología.</li>
+        <li><strong>Hicimos un moodboard con el socio fundador</strong> para definir el universo visual de la marca.</li>
+        <li><strong>Estoy haciendo un benchmark de logos</strong> de otras cooperativas tecnológicas.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 04 Proceso -->
+  <section class="cs-bloque">
+    <h2 class="cs-h2"><span class="cs-num">04</span>Proceso</h2>
+    <p class="cs-lead">El proyecto recién empieza. Estas son las etapas y en qué punto está cada una.</p>
+    <ol class="cs-grid cs-4 cs-pasos">
+      {% for p in [
+        ["Encuesta a los socios", "Caracterizar su uso de la tecnología", "Hecho"],
+        ["Moodboard", "Universo visual, con el socio fundador", "Hecho"],
+        ["Benchmark de logos", "Cooperativas tecnológicas", "En curso"],
+        ["Logo", "Primera propuesta de identidad", "Próximo"]
+      ] %}
+      <li class="card cs-paso{% if p[2] == 'En curso' %} card-turquesa{% endif %}">
+        <span class="cs-mini {{ 'celeste' if p[2] == 'En curso' else 'rojo' }}">Paso {{ loop.index }} · {{ p[2] }}</span>
+        <span class="cs-paso-nombre">{{ p[0] }}</span>
+        <span class="cs-paso-detalle">{{ p[1] }}</span>
+      </li>
+      {% endfor %}
+    </ol>
+    <h3 class="cs-subtitulo">Moodboard</h3>
+    <p class="cs-lead">Tecnología hecha a mano y abierta: computadores caseros, hardware de radio, sintetizadores modulares y salas de cómputo de los años 70, en tonos crema, naranja y turquesa.</p>
+    <figure class="card cs-material">
+      <div class="cs-img cs-img-natural"><img src="/img/tecnocooperativa/moodboard.png?v={{ version }}" alt="Moodboard de Tecnocooperativa" loading="lazy"></div>
+      <figcaption>Moodboard hecho junto al socio fundador</figcaption>
+    </figure>
+  </section>
+
+  <!-- Siguientes pasos -->
+  <section class="cs-bloque">
+    <h2 class="cs-h2">Siguientes pasos</h2>
+    <div class="card card-oscuro cs-pad">
+      <span class="kicker celeste">Caso en tiempo real</span>
+      <div class="chips">
+        {% for e in ["Analizar los resultados de la encuesta", "Terminar el benchmark de logos", "Explorar propuestas de logo", "Validar la identidad con los socios"] %}<span class="chip-borde">{{ e }}</span>{% endfor %}
+      </div>
+    </div>
+  </section>
+
+</div>
