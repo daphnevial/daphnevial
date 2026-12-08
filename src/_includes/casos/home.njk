@@ -143,13 +143,6 @@
       </li>
       {% endfor %}
     </ol>
-    <div class="card card-turquesa cs-pad cs-bau">
-      <span class="kicker celeste">Más allá de este proyecto</span>
-      <p class="frase">Trabajé dos años en el BAU de la app: el día a día de mejoras y nuevas funcionalidades.</p>
-      <div class="chips">
-        {% for t in ["Licencias médicas", "Crédito social", "Crédito de salud", "Turismo", "Ahorro", "Seguros", "Login", "Onboarding", "Design System", "Mejora continua"] %}<span class="chip-borde">{{ t }}</span>{% endfor %}
-      </div>
-    </div>
   </section>
 
   <!-- 05 Proceso -->
@@ -310,6 +303,18 @@
         <p>{{ a[1] }}</p>
       </div>
       {% endfor %}
+    </div>
+  </section>
+
+  <!-- Extra: trabajo en la app -->
+  <section class="cs-bloque">
+    <h2 class="cs-h2">Extra: dos años en la app</h2>
+    <div class="card card-oscuro cs-pad cs-bau">
+      <span class="kicker celeste">Más allá de este proyecto</span>
+      <p class="frase">Trabajé dos años en el BAU de la app: el día a día de mejoras y nuevas funcionalidades.</p>
+      <div class="chips">
+        {% for t in ["Licencias médicas", "Crédito social", "Crédito de salud", "Turismo", "Ahorro", "Seguros", "Login", "Onboarding", "Design System", "Mejora continua"] %}<span class="chip-borde">{{ t }}</span>{% endfor %}
+      </div>
     </div>
   </section>
 
