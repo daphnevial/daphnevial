@@ -134,8 +134,17 @@
     <h2 class="cs-h2">Siguientes pasos</h2>
     <div class="card card-oscuro cs-pad">
       <span class="kicker celeste">Próximas etapas</span>
-      <div class="chips">
-        {% for e in ["Enviar la encuesta y analizar los resultados", "Terminar el benchmark de logos", "Explorar propuestas de logo", "Validar la identidad con los socios", "Diseño UX/UI de espacio", "Diseño UX/UI de la página web"] %}<span class="chip-borde">{{ e }}</span>{% endfor %}
+      <div class="cs-grid cs-3 cs-etapas">
+        {% for g in [
+          ["Research", ["Enviar la encuesta y analizar los resultados", "Definir proto-personas de los socios", "Priorizar servicios en un taller con los socios"]],
+          ["Identidad", ["Terminar el benchmark de logos", "Explorar propuestas de logo", "Validar la identidad con los socios", "Crear un design system para la cooperativa"]],
+          ["Producto", ["Diseño UX/UI de espacio", "Diseño UX/UI de la página web", "Onboarding para explicar Pod y WebID", "Tests de usabilidad con los socios", "Revisión de accesibilidad"]]
+        ] %}
+        <div>
+          <h3>{{ g[0] }}</h3>
+          <div class="chips">{% for e in g[1] %}<span class="chip-borde">{{ e }}</span>{% endfor %}</div>
+        </div>
+        {% endfor %}
       </div>
     </div>
     <div class="card card-turquesa cs-pad">
