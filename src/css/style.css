@@ -445,3 +445,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--tinta); outline
 .contacto-link.card-rojo * { color: #FFFFFF !important; }
 .pill-rojo:hover { background: var(--tinta) !important; }
 .card-rojo :is(.kicker, .label) { color: var(--turquesa-texto); }
+/* Cards destacadas en turquesa oscuro */
+.card-destacada { background: var(--turquesa-texto); color: #FFFFFF; --sobre-oscuro: #E6F4F6; --celeste: #C4ECF1; --borde-oscuro: rgba(255, 255, 255, 0.5); }
+.card-destacada .label, .card-destacada .celeste { color: #C4ECF1; }
+.card-destacada .chip-borde { color: #FFFFFF; }
