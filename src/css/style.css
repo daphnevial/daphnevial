@@ -425,3 +425,23 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; box-shadow: 0 0 0 6px var(--blanco); }
 .cs-mini { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+
+/* Paleta v4 (prueba): cards blancas y turquesa claro, acentos en turquesa oscuro */
+:root { --rojo: #16707D; --rojo-claro: #C9E8EC; --rojo-oscuro: #16707D; --sobre-mostaza: #FFFFFF; }
+.card-turquesa, .card-oscuro, .card-verde-claro {
+  background: var(--turquesa-palido) !important; color: var(--tinta) !important;
+  --sobre-oscuro: var(--texto-suave); --celeste: var(--turquesa-texto); --turquesa-profundo: var(--turquesa-texto);
+  --borde-oscuro: rgba(22, 112, 125, 0.35);
+}
+:is(.card-turquesa, .card-oscuro, .card-verde-claro) :not(.proyecto-logro, .proyecto-logro *) { color: inherit !important; }
+:is(.card-turquesa, .card-oscuro, .card-verde-claro) :is(p, li, dd, .exp-detalle, .proyecto-desafio, .cs-mini) { color: var(--texto-suave) !important; }
+:is(.card-turquesa, .card-oscuro, .card-verde-claro) :is(.rojo, .celeste, .kicker, .teal, .profundo, cite, dt, .badge-texto, .exp-periodo,
+  .cs-canales-num, .cs-resultado-num, .cs-hallazgo-num, .cs-escala-num, .cs-num, .proyecto-categoria, .proyecto-subtitulo, .cs-lista li::before) { color: var(--turquesa-texto) !important; }
+:is(.card-turquesa, .card-oscuro, .card-verde-claro) :is(strong, h2, h3, .frase, .proyecto-nombre, .proyecto-nombre-grande, .exp-empresa) { color: var(--tinta) !important; }
+:is(.card-turquesa, .card-oscuro, .card-verde-claro) :is(.chip-borde, .proyecto-tags span) { border-color: rgba(22, 112, 125, 0.35) !important; }
+:is(.card-turquesa, .card-oscuro, .card-verde-claro) .cs-img { background: #C9E8EC; }
+.cs-etiqueta-mostaza, .pill-rojo, .contacto-link.card-rojo { background: var(--turquesa-texto) !important; color: #FFFFFF !important; }
+:is(.card-turquesa, .card-oscuro, .card-verde-claro) .cs-etiqueta-mostaza { color: #FFFFFF !important; }
+.contacto-link.card-rojo * { color: #FFFFFF !important; }
+.pill-rojo:hover { background: var(--tinta) !important; }
+.card-rojo :is(.kicker, .label) { color: var(--turquesa-texto); }
