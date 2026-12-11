@@ -36,7 +36,20 @@
     "solucionImagen": "",
     "resultado": "[+X%]",
     "resultadoDetalle": "[Qué mejoró.]",
-    "plantilla": "sia"
+    "plantilla": "sia",
+    "card": {
+      "logro": "MVP implementado en 5 meses",
+      "categoria": "UX/UI · Herramienta interna B2B",
+      "subtitulo": "De una pantalla saturada a un flujo guiado de 3 pasos",
+      "desafio": "Crear una cotización obligaba a buscar campos entre decenas de opciones y cruzar datos a mano.",
+      "tags": [
+        "Entrevistas",
+        "Mapeo de flujo",
+        "Design system",
+        "Test de prototipo"
+      ],
+      "contexto": "Imprenta de estuches · 2025"
+    }
   },
   {
     "slug": "afiliacion-empresas",
@@ -44,7 +57,20 @@
     "etiqueta": "Caja de compensación · Flujo web para pymes",
     "imagen": "/img/afiliacion/portada.png",
     "color": "blanco",
-    "plantilla": "afiliacion"
+    "plantilla": "afiliacion",
+    "card": {
+      "logro": "De 90 a 11 días",
+      "categoria": "UX/UI · Flujo web",
+      "subtitulo": "Un trámite análogo convertido en un flujo web de 5 pasos",
+      "desafio": "Afiliarse tomaba casi 3 meses porque todo dependía del correo y de un ejecutivo.",
+      "tags": [
+        "Figma",
+        "Design System",
+        "Maze",
+        "Looker Studio"
+      ],
+      "contexto": "Caja de compensación · Pymes"
+    }
   },
   {
     "slug": "bendipet",
@@ -52,7 +78,19 @@
     "etiqueta": "Proyecto Diplomado UX · App móvil",
     "imagen": "/img/bendipet/portada.png",
     "color": "rojo",
-    "plantilla": "bendipet"
+    "plantilla": "bendipet",
+    "card": {
+      "categoria": "UX/UI · App móvil",
+      "subtitulo": "La ficha médica de tu mascota, siempre a mano",
+      "desafio": "A los tutores les cuesta guardar y ordenar la información veterinaria de sus mascotas.",
+      "tags": [
+        "Research",
+        "Arquitectura de información",
+        "Journey map",
+        "UI"
+      ],
+      "contexto": "Diplomado UX · Equipo de 4"
+    }
   },
   {
     "slug": "home-app",
@@ -60,7 +98,20 @@
     "etiqueta": "2025 · App móvil",
     "imagen": "/img/home/portada.png",
     "color": "blanco",
-    "plantilla": "home"
+    "plantilla": "home",
+    "card": {
+      "logro": "App Store: de 3.4 a 3.8",
+      "categoria": "UX/UI · App móvil",
+      "subtitulo": "De una botonera estática a un home personalizado",
+      "desafio": "El home era igual para todos y no mostraba la situación de cada afiliado.",
+      "tags": [
+        "Figma",
+        "Maze",
+        "Benchmark",
+        "Test comparativo"
+      ],
+      "contexto": "Caja de compensación · 2025"
+    }
   },
   {
     "slug": "tecnocooperativa",
@@ -69,6 +120,17 @@
     "imagen": "/img/tecnocooperativa/portada.png",
     "color": "turquesa",
     "plantilla": "tecnocooperativa",
-    "nota": "proyecto en curso"
+    "nota": "proyecto en curso",
+    "card": {
+      "categoria": "Research · Identidad",
+      "subtitulo": "Diseñar un espacio público digital",
+      "desafio": "Hay poca soberanía tecnológica: la mayoría guarda sus datos en plataformas que no controla.",
+      "tags": [
+        "Encuesta",
+        "Moodboard",
+        "Benchmark"
+      ],
+      "contexto": "Tecnocooperativa · 2026"
+    }
   }
 ]
