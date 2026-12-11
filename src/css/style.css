@@ -383,14 +383,14 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .card-rojo .imagen-chica { background: #C9E8EC; color: var(--turquesa-texto); }
 .contacto-link.card-rojo { background: var(--rojo); color: var(--sobre-mostaza); }
 /* Sobre turquesa oscuro: acentos en turquesa claro en vez de mostaza */
-.card-oscuro { --celeste: #A8E0E7; --turquesa-profundo: #A8E0E7; }
+.card-oscuro { --celeste: #C4ECF1; --turquesa-profundo: #C4ECF1; }
 .card-oscuro .rojo, .card-oscuro .cs-canales-num, .card-oscuro .cs-resultado-num,
-.card-oscuro cite, .card-oscuro .cs-hallazgo-num, .card-oscuro .badge-texto { color: #A8E0E7; }
+.card-oscuro cite, .card-oscuro .cs-hallazgo-num, .card-oscuro .badge-texto { color: #C4ECF1; }
 .card-turquesa .cs-paso-detalle, .card-turquesa .cs-paso-nombre { color: #FFFFFF; }
 .cs-escala { list-style: none; padding: 0; margin: 8px 0 0; }
 .cs-escala li { display: flex; flex-direction: column; gap: 8px; color: var(--sobre-oscuro); font-size: 15px; line-height: 1.45; }
 .cs-escala-num { font-size: 32px; font-weight: 900; line-height: 1; color: var(--celeste); }
-.proyecto-nota { font-weight: 400; opacity: 0.85; }
+.proyecto-nota { font-weight: 400; }
 .card-turquesa .chip-borde { border-color: rgba(255, 255, 255, 0.6); }
 .cs-bau { gap: 16px; }
 @media (max-width: 720px) { .cs-siguiente { grid-template-columns: 1fr; } }
@@ -419,3 +419,9 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .proyecto-principal .imagen-grande { flex-grow: 1; min-height: 260px; }
 .proyecto-principal .imagen-grande img { position: absolute; inset: 0; }
 @media (max-width: 820px) { .proyecto-principal .imagen-grande { flex-grow: 0; min-height: 0; aspect-ratio: 16 / 10; } }
+
+/* Accesibilidad */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; box-shadow: 0 0 0 6px var(--blanco); }
+.cs-mini { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
