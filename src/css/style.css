@@ -546,3 +546,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--tinta); outline
 .visor-cerrar { position: fixed; top: 16px; right: 16px; width: 48px; height: 48px; border: 0; border-radius: 999px; background: #FFFFFF; color: var(--tinta); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
 .visor-cerrar svg { width: 24px; height: 24px; }
 .visor, .visor * { font-family: 'Roboto', system-ui, sans-serif; }
+/* Íconos antes del texto en los botones de contacto */
+.contacto-texto { display: inline-flex; align-items: center; gap: 12px; min-width: 0; }
+.contacto-icono { width: 22px; height: 22px; flex-shrink: 0; }
