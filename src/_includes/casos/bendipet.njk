@@ -14,17 +14,17 @@
     <div class="cs-grid cs-3-1">
       <div class="card cs-hero">
         <span class="badge-texto">Caso de estudio · {{ caso.etiqueta }}</span>
-        <h1 class="cs-titulo">Bendipet: la ficha médica de tu mascota, <span class="rojo">siempre a mano</span>.</h1>
+        <h1 class="cs-titulo">Bendipet: la ficha médica de tu mascota, <span class="acento">siempre a mano</span>.</h1>
         <p class="cs-intro">Una aplicación para que los tutores de mascotas guarden y ordenen la información veterinaria de sus mascotas, y puedan mostrarla en cada control desde el celular.</p>
       </div>
-      <dl class="card card-oscuro cs-ficha">
+      <dl class="card card-palido cs-ficha">
         <dt>Contexto</dt><dd>Proyecto del Diplomado UX</dd>
         <dt>Plataforma</dt><dd>App móvil</dd>
         <dt>Equipo</dt><dd>Camila Alvarado, Simona Peredo, <a href="https://camilaastorgabatarce.github.io/Portafolio_Camila_Astorga/index.html" target="_blank" rel="noopener">Camila Astorga</a> y Daphne Vial</dd>
         <dt>Rol</dt><dd>Research, UX y UI: las cuatro trabajamos en los tres roles</dd>
       </dl>
     </div>
-    <div class="card card-turquesa cs-portada">
+    <div class="card card-palido cs-portada">
       <div class="cs-img cs-img-portada"><img src="/img/bendipet/portada.png?v={{ version }}" alt="Pantallas de la app Bendipet"></div>
     </div>
   </section>
@@ -34,12 +34,12 @@
     <h2 class="cs-h2"><span class="cs-num">01</span>Problema y solución</h2>
     <div class="cs-grid cs-2">
       <div class="card cs-pad">
-        <span class="kicker rojo">Problema</span>
+        <span class="kicker acento">Problema</span>
         <p class="cs-texto">A los tutores de mascotas les falta tiempo o habilidad para guardar eficientemente una ficha médica de sus mascotas.</p>
         <p class="cs-texto muted-texto">O llevan un sistema en que los documentos veterinarios se pierden o se desordenan.</p>
       </div>
-      <div class="card card-turquesa cs-pad">
-        <span class="kicker celeste">Solución</span>
+      <div class="card card-palido cs-pad">
+        <span class="kicker acento">Solución</span>
         <p class="cs-texto-claro">Una aplicación que guarda la ficha médica de la o las mascotas de los tutores que lo necesiten.</p>
         <p class="cs-texto-claro">Desde su celular, el tutor tiene acceso a una “nube” donde puede mostrarle a su veterinario la información de la mascota.</p>
         <p class="cs-texto-claro">Permite un control eficiente de los procesos de salud de la mascota, para sostener una tenencia responsable y mantener los registros veterinarios al día.</p>
@@ -57,7 +57,7 @@
         ["96%", "declara que su mascota es un integrante más de su familia."],
         ["98%", "sufre cuando a su mascota le pasa algo malo."]
       ] %}
-      <div class="card cs-cifra{% if loop.index == 2 %} card-turquesa{% endif %}"><span class="cs-cifra-num">{{ d[0] }}</span><span>{{ d[1] }}</span></div>
+      <div class="card cs-cifra{% if loop.index == 2 %} card-palido{% endif %}"><span class="cs-cifra-num">{{ d[0] }}</span><span>{{ d[1] }}</span></div>
       {% endfor %}
     </div>
     <div class="cs-grid cs-3">
@@ -66,7 +66,7 @@
         ["48%", "lleva a su perro al veterinario una vez entre 1 y 3 meses."],
         ["40%", "lleva a control a su gato una vez entre 1 y 3 meses."]
       ] %}
-      <div class="card {{ 'card-blanco' if loop.index == 2 else 'card-rojo' }} cs-cifra"><span class="cs-cifra-num">{{ d[0] }}</span><span>{{ d[1] }}</span></div>
+      <div class="card {{ '' if loop.index == 2 else 'card-palido texto-oscuro' }} cs-cifra"><span class="cs-cifra-num">{{ d[0] }}</span><span>{{ d[1] }}</span></div>
       {% endfor %}
     </div>
   </section>
@@ -81,7 +81,7 @@
         ["Necesidades", "La búsqueda de lazos y confianza entre veterinarias y dueños o dueñas es uno de los hallazgos que se fueron manifestando a lo largo de la investigación."],
         ["Espacio informativo", "La información de calidad es importante al momento de criar una mascota; por eso, dueños y dueñas están constantemente buscándola."]
       ] %}
-      <div class="card cs-pad cs-hallazgo{% if loop.first %} card-turquesa{% endif %}">
+      <div class="card cs-pad cs-hallazgo{% if loop.first %} card-palido{% endif %}">
         <span class="cs-hallazgo-num">{{ loop.index }}</span>
         <h3>{{ h[0] }}</h3>
         <p>{{ h[1] }}</p>
@@ -101,19 +101,19 @@
   <section class="cs-bloque">
     <h2 class="cs-h2"><span class="cs-num">05</span>Journey map</h2>
     <div class="cs-grid cs-1-2">
-      <div class="card card-oscuro cs-pad">
-        <span class="kicker celeste">Persona</span>
+      <div class="card card-palido cs-pad">
+        <span class="kicker acento">Persona</span>
         <p class="frase">Cata Contreras, 32 años, periodista.</p>
         <p class="cs-texto-claro">Vive con su pareja en un departamento en el centro de la ciudad. Le cuesta organizarse con las recetas veterinarias: lo intenta, pero pasa poco tiempo de calidad con su mascota.</p>
       </div>
       <div class="card cs-pad">
-        <span class="kicker rojo">Escenario</span>
+        <span class="kicker acento">Escenario</span>
         <p class="cs-texto">Adopta a su mascota y empieza a buscar una veterinaria para su primer control médico. Luego del control recibe exámenes y recetas, y los guarda en su hogar.</p>
         <p class="cs-texto muted-texto">Pero le surge la necesidad de ordenarse con todos esos papeles y agendar los próximos controles y vacunas.</p>
       </div>
     </div>
     {{ figura("journey.png", "Journey map: de la adopción a ordenar los controles") }}
-    <div class="card card-rojo cs-pad">
+    <div class="card card-palido texto-oscuro cs-pad">
       <span class="kicker">La oportunidad principal</span>
       <p class="cs-objetivo">Un espacio para registrar cada aspecto de la consulta médica, con un calendario que le dé claridad sobre las fechas de cada control.</p>
     </div>

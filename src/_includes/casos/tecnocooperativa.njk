@@ -7,17 +7,17 @@
     <div class="cs-grid cs-3-1">
       <div class="card cs-hero">
         <span class="badge-texto">Caso de estudio · {{ caso.etiqueta }}</span>
-        <h1 class="cs-titulo">Tecnocooperativa: diseñar un <span class="rojo">espacio público digital</span>.</h1>
+        <h1 class="cs-titulo">Tecnocooperativa: diseñar un <span class="acento">espacio público digital</span>.</h1>
         <p class="cs-intro">Una cooperativa digital en formación que busca soberanía tecnológica: que cada persona tenga un espacio propio en internet y control sobre sus datos. Este caso lo voy documentando en tiempo real, mientras el proyecto avanza junto a los socios.</p>
       </div>
-      <dl class="card card-oscuro cs-ficha">
+      <dl class="card card-palido cs-ficha">
         <dt>Estado</dt><dd>En curso · caso documentado en tiempo real</dd>
         <dt>Rol</dt><dd>Diseñadora UX/UI · socia</dd>
         <dt>Equipo</dt><dd>Junto al socio fundador y los socios de la cooperativa</dd>
         <dt>Sitio</dt><dd><a href="https://tecnocooperativa.cl/" target="_blank" rel="noopener">tecnocooperativa.cl</a></dd>
       </dl>
     </div>
-    <div class="card card-turquesa cs-portada">
+    <div class="card card-palido cs-portada">
       <div class="cs-img cs-img-portada"><img src="/img/tecnocooperativa/portada.png?v={{ version }}" alt="Moodboard de Tecnocooperativa"></div>
     </div>
   </section>
@@ -32,7 +32,7 @@
         ["Tu WebID", "Una sola identidad para entrar a todas las aplicaciones, sin crear una cuenta en cada una."],
         ["Tus aplicaciones", "Herramientas que leen y guardan en tu Pod. Si dejas de usar una, tus datos siguen ahí."]
       ] %}
-      <div class="card cs-pad cs-hallazgo{% if loop.index == 2 %} card-turquesa{% endif %}">
+      <div class="card cs-pad cs-hallazgo{% if loop.index == 2 %} card-palido{% endif %}">
         <span class="cs-hallazgo-num">{{ loop.index }}</span>
         <h3>{{ c[0] }}</h3>
         <p>{{ c[1] }}</p>
@@ -49,8 +49,8 @@
         <p class="cs-texto">Hay poca soberanía tecnológica en el mundo: la mayoría de las personas guarda su información en plataformas que no controla y que se quedan con sus datos.</p>
         <p class="cs-texto muted-texto">Tecnocooperativa busca ser una alternativa 100% transparente, construida y gobernada por sus propios socios.</p>
       </div>
-      <div class="card card-oscuro cs-pad">
-        <span class="kicker celeste">Usuarios hoy</span>
+      <div class="card card-palido cs-pad">
+        <span class="kicker acento">Usuarios hoy</span>
         <p class="frase">Los 6 socios que estamos formando la cooperativa.</p>
       </div>
     </div>
@@ -60,8 +60,8 @@
   <section class="cs-bloque">
     <h2 class="cs-h2"><span class="cs-num">03</span>Mi rol</h2>
     <div class="cs-grid cs-1-2">
-      <div class="card card-oscuro cs-pad">
-        <span class="kicker celeste">Diseñadora UX/UI</span>
+      <div class="card card-palido cs-pad">
+        <span class="kicker acento">Diseñadora UX/UI</span>
         <p class="frase">Me encargo del research con los socios y de la creación de la identidad.</p>
         <span class="cs-nota">Trabajo junto al socio fundador.</span>
       </div>
@@ -84,8 +84,8 @@
         ["Benchmark de logos", "Cooperativas tecnológicas", "En curso"],
         ["Logo", "Primera propuesta de identidad", "Próximo"]
       ] %}
-      <li class="card cs-paso{% if p[2] == 'En curso' %} card-turquesa{% endif %}">
-        <span class="cs-mini {{ 'celeste' if p[2] == 'En curso' else 'rojo' }}">Paso {{ loop.index }} · {{ p[2] }}</span>
+      <li class="card cs-paso{% if p[2] == 'En curso' %} card-palido{% endif %}">
+        <span class="cs-mini acento">Paso {{ loop.index }} · {{ p[2] }}</span>
         <span class="cs-paso-nombre">{{ p[0] }}</span>
         <span class="cs-paso-detalle">{{ p[1] }}</span>
       </li>
@@ -100,15 +100,15 @@
         ["Herramientas", "5 preguntas", "Equipos y herramientas que usa, su relación con la tecnología, la herramienta indispensable y los servicios digitales que paga."],
         ["espacio", "2 preguntas", "Qué mejoraría de la app de escritorio de la cooperativa y qué lo haría usarla más seguido."]
       ] %}
-      <div class="card cs-pad cs-hallazgo{% if loop.index == 3 %} card-turquesa{% endif %}">
-        <span class="cs-mini {{ 'celeste' if loop.index == 3 else 'rojo' }}">{{ g[1] }}</span>
+      <div class="card cs-pad cs-hallazgo{% if loop.index == 3 %} card-palido{% endif %}">
+        <span class="cs-mini acento">{{ g[1] }}</span>
         <h3>{{ g[0] }}</h3>
         <p>{{ g[2] }}</p>
       </div>
       {% endfor %}
     </div>
-    <div class="card card-oscuro cs-pad">
-      <span class="kicker celeste">Pregunta clave · ¿Cómo describirías tu relación con la tecnología?</span>
+    <div class="card card-palido cs-pad">
+      <span class="kicker acento">Pregunta clave · ¿Cómo describirías tu relación con la tecnología?</span>
       <ol class="cs-grid cs-4 cs-escala">
         {% for n in [
           "Uso lo básico: redes sociales, mensajería y correo.",
@@ -132,8 +132,8 @@
   <!-- Siguientes pasos -->
   <section class="cs-bloque">
     <h2 class="cs-h2">Siguientes pasos</h2>
-    <div class="card card-oscuro cs-pad">
-      <span class="kicker celeste">Próximas etapas</span>
+    <div class="card card-palido cs-pad">
+      <span class="kicker acento">Próximas etapas</span>
       <div class="cs-grid cs-3 cs-etapas">
         {% for g in [
           ["Research", ["Enviar la encuesta y analizar los resultados", "Definir proto-personas de los socios", "Priorizar servicios en un taller con los socios"]],
@@ -147,8 +147,8 @@
         {% endfor %}
       </div>
     </div>
-    <div class="card card-turquesa cs-pad">
-      <span class="kicker celeste">Caso en curso</span>
+    <div class="card card-palido cs-pad">
+      <span class="kicker acento">Caso en curso</span>
       <p class="frase">Este proyecto está en curso y lo iré documentando en tiempo real, a medida que avancemos junto a los socios.</p>
     </div>
   </section>

@@ -4,7 +4,7 @@
     "nombre": "Proyecto SIA",
     "etiqueta": "2024 · Herramienta interna B2B",
     "imagen": "/img/sia/portada.png",
-    "color": "turquesa",
+    "turquesa": true,
     "contexto": "[¿Qué estaba pasando? ¿A quién afectaba y cómo lo sabías?]",
     "objetivo": "[Qué buscaba lograr el proyecto, idealmente medible.]",
     "metodologias": [
@@ -56,7 +56,6 @@
     "nombre": "Afiliación de empresas",
     "etiqueta": "Caja de compensación · Flujo web para pymes",
     "imagen": "/img/afiliacion/portada.png",
-    "color": "blanco",
     "plantilla": "afiliacion",
     "card": {
       "logro": "De 90 a 11 días",
@@ -78,7 +77,6 @@
     "nombre": "Bendipet",
     "etiqueta": "Proyecto Diplomado UX · App móvil",
     "imagen": "/img/bendipet/portada.png",
-    "color": "rojo",
     "plantilla": "bendipet",
     "card": {
       "categoria": "UX/UI · App móvil",
@@ -98,7 +96,6 @@
     "nombre": "Rediseño del home de la app",
     "etiqueta": "2025 · App móvil",
     "imagen": "/img/home/portada.png",
-    "color": "blanco",
     "plantilla": "home",
     "card": {
       "logro": "App Store: de 3.4 a 3.8",
@@ -119,7 +116,7 @@
     "nombre": "Tecnocooperativa",
     "etiqueta": "En curso · Identidad y research",
     "imagen": "/img/tecnocooperativa/portada.png",
-    "color": "turquesa",
+    "turquesa": true,
     "plantilla": "tecnocooperativa",
     "nota": "proyecto en curso",
     "card": {

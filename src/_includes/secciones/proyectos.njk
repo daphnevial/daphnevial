@@ -22,7 +22,7 @@
     <span class="muted">Haz clic en un proyecto para ver el caso de estudio</span>
   </div>
   {%- macro tarjeta(p, grande) -%}
-    {% set clase = "card card-" + p.color + (" proyecto-principal span-2 row-2" if grande else " proyecto") + (" en-construccion" if p.enConstruccion else "") %}
+    {% set clase = "card" + (" proyecto-principal span-2 row-2" if grande else " proyecto") + (" proyecto-turquesa" if p.turquesa else "") + (" en-construccion" if p.enConstruccion else "") %}
     {% if p.enConstruccion %}
     <div class="{{ clase }}">{{ contenido(p, grande) }}</div>
     {% else %}

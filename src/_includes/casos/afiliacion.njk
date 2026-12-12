@@ -11,17 +11,17 @@
     <div class="cs-grid cs-3-1">
       <div class="card cs-hero">
         <span class="badge-texto">Caso de estudio · {{ caso.etiqueta }}</span>
-        <h1 class="cs-titulo">Afiliar una empresa: de 90 a <span class="rojo">11 días</span>.</h1>
+        <h1 class="cs-titulo">Afiliar una empresa: de 90 a <span class="acento">11 días</span>.</h1>
         <p class="cs-intro">Rediseñé el proceso con el que una pyme se afilia a una caja de compensación: un trámite análogo que tardaba 90 días en promedio pasó a ser un flujo web de 5 pasos que se resuelve en 11 días.</p>
       </div>
-      <dl class="card card-oscuro cs-ficha">
+      <dl class="card card-palido cs-ficha">
         <dt>Rol</dt><dd>Diseñadora UX/UI: research, UI y pruebas con usuarios</dd>
         <dt>Plataforma</dt><dd>Web desktop (Sucursal Virtual Empresas / Mi Portal Empresa), para pymes</dd>
         <dt>Equipo</dt><dd>3 diseñadores</dd>
         <dt>Herramientas</dt><dd>Figma, Design System federado, Maze, Looker Studio</dd>
       </dl>
     </div>
-    <div class="card card-turquesa cs-portada">
+    <div class="card card-palido cs-portada">
       <div class="cs-img cs-img-portada"><img src="/img/afiliacion/portada.png?v={{ version }}" alt="Pantallas del nuevo flujo de afiliación de empresas"></div>
     </div>
   </section>
@@ -34,8 +34,8 @@
         <p class="cs-texto">Para que sus trabajadores accedan a los beneficios de una caja de compensación, la empresa debe afiliarse. No es un formulario simple: es un trámite regulado por la Superintendencia de Seguridad Social (SUSESO).</p>
         <p class="cs-texto muted-texto">Afiliarse exige que los trabajadores voten en asamblea, que la empresa acredite su existencia legal y tributaria, que los representantes legales firmen y que la Caja verifique el domicilio con una visita.</p>
       </div>
-      <div class="card card-turquesa cs-pad">
-        <span class="kicker celeste">Usuarios principales</span>
+      <div class="card card-palido cs-pad">
+        <span class="kicker acento">Usuarios principales</span>
         <p class="frase">Pymes: negocios sin un área legal ni de RR.HH. que se encargue del trámite.</p>
       </div>
     </div>
@@ -54,13 +54,13 @@
         "Al final, el directorio firmaba la afiliación."
       ] %}
       <li class="card cs-paso">
-        <span class="cs-mini rojo">Paso {{ loop.index }}</span>
+        <span class="cs-mini acento">Paso {{ loop.index }}</span>
         <span class="cs-paso-detalle">{{ p }}</span>
       </li>
       {% endfor %}
     </ol>
-    <div class="card card-oscuro cs-pad">
-      <span class="kicker celeste">Dónde se perdía el tiempo</span>
+    <div class="card card-palido cs-pad">
+      <span class="kicker acento">Dónde se perdía el tiempo</span>
       <div class="cs-grid cs-4 cs-perdidas">
         {% for d in [
           ["Documentos dispersos", "Cada correo extra obligaba al ejecutivo a reunir y ordenar archivos, y el trámite se alargaba."],
@@ -72,7 +72,7 @@
         {% endfor %}
       </div>
     </div>
-    <div class="card card-rojo cs-pad">
+    <div class="card card-palido texto-oscuro cs-pad">
       <span class="kicker">Pregunta de diseño</span>
       <p class="cs-objetivo">¿Cómo podríamos llevar la afiliación a un flujo digital donde la pyme entregue todo de una vez, sin depender del ida y vuelta por correo con un ejecutivo?</p>
     </div>
@@ -102,8 +102,8 @@
   <section class="cs-bloque">
     <h2 class="cs-h2"><span class="cs-num">04</span>Mi rol</h2>
     <div class="cs-grid cs-1-2">
-      <div class="card card-oscuro cs-pad">
-        <span class="kicker celeste">Diseñadora UX/UI</span>
+      <div class="card card-palido cs-pad">
+        <span class="kicker acento">Diseñadora UX/UI</span>
         <p class="frase">Éramos 3 diseñadores y nos repartimos el trabajo.</p>
         <span class="cs-nota">Yo me encargué del benchmark, los wireframes, el paso 3 en alta fidelidad y parte del testeo de guerrilla.</span>
       </div>
@@ -124,7 +124,7 @@
         ["Testeo de guerrilla", "Con la primera versión, antes del resto de la UI"]
       ] %}
       <li class="card cs-paso">
-        <span class="cs-mini rojo">Paso {{ loop.index }}</span>
+        <span class="cs-mini acento">Paso {{ loop.index }}</span>
         <span class="cs-paso-nombre">{{ p[0] }}</span>
         <span class="cs-paso-detalle">{{ p[1] }}</span>
       </li>
@@ -146,7 +146,7 @@
       ] %}
       <div class="card cs-entrevista">
         <span class="cs-entrevista-area">{{ m[0] }}</span>
-        {% if m[1] %}<span class="cs-mini rojo">{{ m[1] }}</span>{% endif %}
+        {% if m[1] %}<span class="cs-mini acento">{{ m[1] }}</span>{% endif %}
         <span class="cs-paso-detalle">{{ m[2] }}</span>
       </div>
       {% endfor %}
@@ -157,7 +157,7 @@
         <h3>Las pymes entendían el flujo</h3>
         <p>Recorrían los 5 pasos sin ayuda y sabían qué hacer en cada uno.</p>
       </div>
-      <div class="card card-turquesa cs-pad cs-hallazgo">
+      <div class="card card-palido cs-pad cs-hallazgo">
         <span class="cs-hallazgo-num">2</span>
         <h3>Confiaban en que una IA revisara sus documentos</h3>
         <p class="cs-texto-claro">Eso validó la decisión de revisar cada archivo automáticamente al subirlo, en lugar de esperar a un ejecutivo.</p>
@@ -178,8 +178,8 @@
       ["confirmacion.png", "Final", "Confirmación", "Una línea de tiempo muestra las 3 etapas: solicitud enviada, firma y visita en paralelo, y aprobación con su plazo."]
     ] %}
     <div class="cs-grid cs-1-2 cs-paso-pantalla">
-      <div class="card cs-pad{% if loop.last %} card-turquesa{% endif %}">
-        <span class="cs-mini {{ 'celeste' if loop.last else 'rojo' }}">{{ s[1] }}</span>
+      <div class="card cs-pad{% if loop.last %} card-palido{% endif %}">
+        <span class="cs-mini acento">{{ s[1] }}</span>
         <h3 class="cs-paso-titulo">{{ s[2] }}</h3>
         <p class="{{ 'cs-texto-claro' if loop.last else 'cs-texto muted-texto' }}">{{ s[3] }}</p>
       </div>
@@ -193,7 +193,7 @@
   <!-- Resultados -->
   <section class="cs-bloque">
     <h2 class="cs-h2">Resultados</h2>
-    <div class="card card-turquesa cs-pad">
+    <div class="card card-palido cs-pad">
       <span class="cs-resultado-num">De 90 a 11 días</span>
       <p class="cs-texto-claro">La afiliación bajó de 90 a 11 días en promedio: pasó de ser un trámite análogo a uno digital que las pymes completan solas.</p>
     </div>
