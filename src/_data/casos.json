@@ -4,7 +4,6 @@
     "nombre": "Proyecto SIA",
     "etiqueta": "2024 · Herramienta interna B2B",
     "imagen": "/img/sia/portada.png",
-    "turquesa": true,
     "contexto": "[¿Qué estaba pasando? ¿A quién afectaba y cómo lo sabías?]",
     "objetivo": "[Qué buscaba lograr el proyecto, idealmente medible.]",
     "metodologias": [
@@ -116,7 +115,6 @@
     "nombre": "Tecnocooperativa",
     "etiqueta": "En curso · Identidad y research",
     "imagen": "/img/tecnocooperativa/portada.png",
-    "turquesa": true,
     "plantilla": "tecnocooperativa",
     "nota": "proyecto en curso",
     "card": {
