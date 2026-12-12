@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if title %}{{ title }} · {% endif %}{{ site.title }} — Portafolio UX/UI</title>
   <meta name="description" content="{{ site.description }}">
+  <script>
+    (function () {
+      var t; try { t = localStorage.getItem('tema'); } catch (e) {}
+      if (t !== 'dark' && t !== 'light') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
@@ -20,6 +27,27 @@
     <button class="visor-cerrar" type="button" aria-label="Cerrar imagen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
     <figure class="visor-contenido"><img alt=""><figcaption></figcaption></figure>
   </dialog>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      function pintar() {
+        var oscuro = root.getAttribute('data-theme') === 'dark';
+        document.querySelectorAll('.tema-toggle').forEach(function (b) {
+          b.setAttribute('aria-pressed', oscuro ? 'true' : 'false');
+          b.setAttribute('aria-label', oscuro ? 'Activar modo claro' : 'Activar modo oscuro');
+        });
+      }
+      document.querySelectorAll('.tema-toggle').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', t);
+          try { localStorage.setItem('tema', t); } catch (e) {}
+          pintar();
+        });
+      });
+      pintar();
+    })();
+  </script>
   <script>
     (function () {
       var visor = document.querySelector('.visor');
