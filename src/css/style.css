@@ -451,3 +451,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--tinta); outline
 .card-destacada .chip-borde { color: #FFFFFF; }
 #proyectos .card { background: var(--blanco) !important; }
 #proyectos .proyecto-desafio, #proyectos .proyecto-contexto { color: var(--texto-suave) !important; } #proyectos .proyecto-desafio strong { color: var(--tinta) !important; }
+
+/* Íconos en lugar de flechas */
+.proyecto-icono { display: inline-flex; align-items: center; justify-content: center; width: 1.15em; height: 1.15em; margin-left: 0.3em; vertical-align: -0.12em; border-radius: 999px; background: var(--turquesa-palido); color: var(--turquesa-texto); transition: background .2s ease, color .2s ease; }
+.proyecto-icono svg { width: 62%; height: 62%; }
+.card.proyecto:hover .proyecto-icono, .card.proyecto-principal:hover .proyecto-icono,
+.card.proyecto:focus-visible .proyecto-icono, .card.proyecto-principal:focus-visible .proyecto-icono { background: var(--turquesa-texto); color: #FFFFFF !important; }
+.cs-lista li { padding-left: 30px; }
+.cs-lista li::before { content: ""; top: 0.2em; width: 18px; height: 18px; background-color: var(--turquesa-texto);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E") center / contain no-repeat; }
