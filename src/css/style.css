@@ -522,10 +522,3 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--tinta); outline
 :root { --turquesa-oscuro: #0E525B; }
 .card-destacada { background: var(--turquesa-oscuro); }
 .cs-etiqueta-mostaza, .pill-rojo, .contacto-link.card-rojo { background: var(--turquesa-oscuro) !important; }
-/* Cards destacadas dentro de los casos */
-.card-destacada, .card-destacada :not(.cs-etiqueta-mostaza):not(.cs-etiqueta-mostaza *) { color: #FFFFFF !important; }
-.card-destacada :is(dt, .kicker, .label, .celeste, .rojo, cite, .cs-mini, .cs-resultado-num, .cs-hallazgo-num, .cs-num, .badge-texto, .cs-escala-num) { color: #C4ECF1 !important; }
-.card-destacada :is(p, dd, li) { color: #E6F4F6 !important; }
-.card-destacada .cs-lista li::before { background-color: #C4ECF1; }
-.card-destacada .cs-etiqueta-mostaza { background: #FFFFFF !important; color: var(--turquesa-oscuro) !important; }
-.card-destacada .cs-img { background: rgba(255, 255, 255, 0.12); }
