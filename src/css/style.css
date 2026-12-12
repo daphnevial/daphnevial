@@ -508,3 +508,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--tinta); outline
 .contacto-link span { min-width: 0; overflow-wrap: anywhere; }
 .contacto-chevron { width: 24px; height: 24px; flex-shrink: 0; transition: transform .2s ease; }
 .contacto-link:hover .contacto-chevron { transform: translateX(3px); }
+/* Chevrones en navegación de casos */
+.chevron { width: 24px; height: 24px; flex-shrink: 0; transition: transform .2s ease; }
+.pill-volver { display: inline-flex; align-items: center; gap: 6px; padding-left: 12px; }
+.pill-volver .chevron { width: 20px; height: 20px; }
+.pill-volver:hover .chevron { transform: translateX(-3px); }
+.cs-siguiente .card { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; }
+.cs-sig-texto { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.cs-siguiente .cs-sig-volver { justify-content: flex-start; }
+.cs-siguiente .card:hover .chevron { transform: translateX(3px); }
+.cs-siguiente .cs-sig-volver:hover .chevron { transform: translateX(-3px); }

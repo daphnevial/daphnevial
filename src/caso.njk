@@ -11,7 +11,7 @@ eleventyComputed:
 {% set siguiente = casosPublicados[(pagination.pageNumber + 1) % (casosPublicados | length)] %}
 <nav class="nav" aria-label="Principal">
   <a class="logo" href="/">Daphne Vial<span class="rojo">.</span></a>
-  <a class="pill" href="/#proyectos">← Volver a proyectos</a>
+  <a class="pill pill-volver" href="/#proyectos"><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Volver a proyectos</span></a>
 </nav>
 
 {% if caso.plantilla == "sia" %}
@@ -29,14 +29,16 @@ eleventyComputed:
 {% endif %}
 
 <nav class="cs-siguiente bento" aria-label="Más casos">
-  <a class="card" href="/#proyectos">
-    <span class="cs-mini">Volver</span>
-    <span class="cs-siguiente-titulo">← Todos los proyectos</span>
+  <a class="card cs-sig-volver" href="/#proyectos">
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+    <span class="cs-sig-texto"><span class="cs-mini">Volver</span>
+    <span class="cs-siguiente-titulo">Todos los proyectos</span></span>
   </a>
   {% if siguiente.slug != caso.slug %}
   <a class="card card-turquesa" href="/casos/{{ siguiente.slug }}/">
-    <span class="cs-mini">Siguiente caso</span>
-    <span class="cs-siguiente-titulo">{{ siguiente.nombre }} →</span>
+    <span class="cs-sig-texto"><span class="cs-mini">Siguiente caso</span>
+    <span class="cs-siguiente-titulo">{{ siguiente.nombre }}</span></span>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
   </a>
   {% endif %}
 </nav>
