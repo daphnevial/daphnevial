@@ -1,23 +1,23 @@
 /* Portafolio Daphne Vial — Bento · Turquesa y mostaza */
 :root {
-  /* Paleta base */
+  /* Neutros */
   --fondo: #EDEFEF;          /* gris muy claro */
   --tinta: #1A2420;          /* casi negro */
   --texto-suave: #4A5650;
   --blanco: #FFFFFF;
-  /* Acento cálido: mostaza (antes rojo) */
-  --rojo: #E8B04B;
-  --rojo-claro: #F1CB80;
-  --rojo-oscuro: #8F6414;    /* mostaza oscura, legible sobre claro */
-  --sobre-mostaza: #1A2420;
-  /* Acento principal: turquesa */
-  --turquesa: #2BA3B4;
-  --turquesa-claro: #5FBCC9;
+  --borde: #D5DCDC;          /* único gris para bordes */
+  /* Acento: turquesa (los nombres "rojo" y "mostaza" son de una paleta anterior) */
+  --rojo: #16707D;
+  --rojo-claro: #C4ECF1;
+  --rojo-oscuro: #16707D;
+  --sobre-mostaza: #FFFFFF;
+  --turquesa: #16707D;
+  --turquesa-claro: #C4ECF1;
   --turquesa-palido: #E0F2F4;
   --turquesa-texto: #16707D;   /* turquesa oscuro, legible sobre claro */
   --turquesa-label: #16707D;
-  --turquesa-profundo: #E8B04B;  /* etiquetas sobre verde */
-  --celeste: #E8B04B;            /* etiquetas sobre oscuro */
+  --turquesa-profundo: #C4ECF1;  /* etiquetas sobre turquesa */
+  --celeste: #C4ECF1;            /* etiquetas sobre turquesa */
   --sobre-oscuro: #D9DED6;
   --borde-oscuro: #3E4C45;
   --radio: 24px;
@@ -164,7 +164,7 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .contacto-link:hover { transform: translateY(-2px); }
 
 /* Pie de página */
-.pie { border-top: 1px solid #DDD3C0; padding-top: 32px; margin-top: -24px; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 24px 48px; }
+.pie { border-top: 1px solid var(--borde); padding-top: 32px; margin-top: -24px; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 24px 48px; }
 .pie-marca { display: flex; flex-direction: column; gap: 8px; }
 .iteracion { margin: 0; font-size: 13px; color: var(--texto-suave); }
 .pie-redes { margin: 4px 0 0; font-size: 15px; font-weight: 500; color: var(--texto-suave); }
@@ -230,7 +230,7 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .cs-img { border-radius: 14px; overflow: hidden; background: var(--turquesa-palido); color: var(--turquesa-texto); display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 500; font-size: 15px; padding: 0; aspect-ratio: 16 / 10; }
 .cs-img span { padding: 16px; }
 .cs-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.cs-img-pantalla { background: transparent; border: 1px solid #E3E6E6; border-radius: 10px; }
+.cs-img-pantalla { background: transparent; border: 1px solid var(--borde); border-radius: 10px; }
 .cs-img-portada { aspect-ratio: 3 / 1; background: var(--turquesa-claro); color: var(--blanco); font-size: 18px; font-weight: 700; }
 .card-turquesa .cs-img { background: var(--turquesa-claro); color: var(--blanco); }
 
@@ -278,14 +278,14 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .cs-pantalla figcaption { display: flex; flex-direction: column; gap: 6px; padding: 0 8px 8px; }
 .cs-pantalla p { font-size: 14px; line-height: 1.5; color: var(--texto-suave); }
 .cs-tabla { width: 100%; border-collapse: collapse; }
-.cs-tabla thead th { text-align: left; font-size: 12px; font-weight: 700; color: var(--texto-suave); padding: 0 16px 14px 0; border-bottom: 1px solid #E3E6E6; }
+.cs-tabla thead th { text-align: left; font-size: 12px; font-weight: 700; color: var(--texto-suave); padding: 0 16px 14px 0; border-bottom: 1px solid var(--borde); }
 .cs-tabla tbody th { text-align: left; width: 50%; font-size: 17px; font-weight: 700; padding: 18px 24px 18px 0; vertical-align: top; }
 .cs-tabla td { font-size: 15px; line-height: 1.55; color: var(--texto-suave); padding: 18px 0; vertical-align: top; }
-.cs-tabla tbody tr + tr th, .cs-tabla tbody tr + tr td { border-top: 1px solid #E3E6E6; }
+.cs-tabla tbody tr + tr th, .cs-tabla tbody tr + tr td { border-top: 1px solid var(--borde); }
 
 /* Material visual */
 .cs-material { margin: 0; padding: 16px; gap: 14px; }
-.cs-material .cs-img { aspect-ratio: auto; flex-grow: 1; min-height: 200px; background: #F3F4F7; }
+.cs-material .cs-img { aspect-ratio: auto; flex-grow: 1; min-height: 200px; background: var(--fondo); }
 .cs-material .cs-img img { object-fit: contain; object-position: center; }
 .cs-material figcaption { font-size: 17px; font-weight: 700; padding: 0 4px 4px; }
 
@@ -308,7 +308,7 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .cs-resultado-portada p { font-size: 15px; line-height: 1.5; }
 .card-turquesa .cs-lista li, .card-turquesa .cs-lista li::before { color: var(--blanco); }
 .cs-lista-oscura li, .cs-lista-oscura li::before { color: var(--tinta) !important; }
-.chips-claros .chip-borde { border-color: #CDD3D3; }
+.chips-claros .chip-borde { border-color: var(--borde); }
 .cs-grid.cs-3 > .cs-pantalla-movil, .cs-galeria-b > .cs-pantalla-movil { align-self: start; }
 .cs-pantalla-movil .cs-img-natural { flex-grow: 0; }
 .cs-componente { align-items: stretch; }
@@ -321,7 +321,7 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .cs-contexto-home > .cs-columna > .card { justify-content: center; }
 .cs-solucion-home { grid-template-columns: auto 1fr; }
 .cs-solucion-home .cs-pantalla-movil .cs-img-natural { width: 220px; }
-.cs-pantalla-movil .cs-img-natural { max-width: 340px; margin: 0 auto; border-radius: 18px; border: 1px solid #E3E6E6; }
+.cs-pantalla-movil .cs-img-natural { max-width: 340px; margin: 0 auto; border-radius: 18px; border: 1px solid var(--borde); }
 .cs-lista:not(.card) { padding: 0; display: flex; flex-direction: column; gap: 10px; }
 
 /* Caso Afiliación */
@@ -364,7 +364,7 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .cs-nota-test { flex-direction: column; align-items: flex-start; gap: 12px; }
   .cs-tabla thead { display: none; }
   .cs-tabla tr { display: block; padding: 14px 0; }
-  .cs-tabla tbody tr + tr { border-top: 1px solid #E3E6E6; }
+  .cs-tabla tbody tr + tr { border-top: 1px solid var(--borde); }
   .cs-tabla tbody th, .cs-tabla td { display: block; width: auto; padding: 0; border: 0 !important; }
   .cs-tabla td { margin-top: 6px; }
 }
@@ -378,9 +378,9 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .cs-etiqueta-texto { align-self: flex-start; font-size: 12px; font-weight: 700; color: var(--sobre-oscuro, inherit); }
 
 /* Paleta v3: turquesa como color principal, mostaza solo como acento */
-.card-oscuro { background: var(--turquesa-texto); --borde-oscuro: rgba(255, 255, 255, 0.45); --sobre-oscuro: #E6F4F6; }
+.card-oscuro { background: var(--turquesa-texto); --borde-oscuro: rgba(255, 255, 255, 0.45); --sobre-oscuro: #E0F2F4; }
 .card-rojo { background: var(--turquesa-palido); color: var(--tinta); }
-.card-rojo .imagen-chica { background: #C9E8EC; color: var(--turquesa-texto); }
+.card-rojo .imagen-chica { background: #C4ECF1; color: var(--turquesa-texto); }
 .contacto-link.card-rojo { background: var(--rojo); color: var(--sobre-mostaza); }
 /* Sobre turquesa oscuro: acentos en turquesa claro en vez de mostaza */
 .card-oscuro { --celeste: #C4ECF1; --turquesa-profundo: #C4ECF1; }
@@ -409,7 +409,7 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .proyecto-desafio { margin: 0; font-size: 15px; line-height: 1.5; color: var(--texto-suave); }
 .proyecto-desafio strong { color: var(--tinta); }
 .proyecto-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-.proyecto-tags span { font-size: 13px; font-weight: 500; padding: 5px 11px; border-radius: 999px; border: 1px solid #D5DCDC; color: var(--tinta); }
+.proyecto-tags span { font-size: 13px; font-weight: 500; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--borde); color: var(--tinta); }
 .proyecto-contexto { font-size: 13px; font-weight: 700; color: var(--texto-suave); margin-top: 4px; }
 .card-turquesa .proyecto-categoria, .card-turquesa .proyecto-subtitulo, .card-turquesa .proyecto-contexto,
 .card-turquesa .proyecto-desafio, .card-turquesa .proyecto-desafio strong, .card-turquesa .proyecto-tags span { color: var(--blanco); }
@@ -427,7 +427,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--tinta); outline
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 
 /* Paleta v4 (prueba): cards blancas y turquesa claro, acentos en turquesa oscuro */
-:root { --rojo: #16707D; --rojo-claro: #C9E8EC; --rojo-oscuro: #16707D; --sobre-mostaza: #FFFFFF; }
 .card-turquesa, .card-oscuro, .card-verde-claro {
   background: var(--turquesa-palido) !important; color: var(--tinta) !important;
   --sobre-oscuro: var(--texto-suave); --celeste: var(--turquesa-texto); --turquesa-profundo: var(--turquesa-texto);
@@ -439,14 +438,14 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--tinta); outline
   .cs-canales-num, .cs-resultado-num, .cs-hallazgo-num, .cs-escala-num, .cs-num, .proyecto-categoria, .proyecto-subtitulo, .cs-lista li::before) { color: var(--turquesa-texto) !important; }
 :is(.card-turquesa, .card-oscuro, .card-verde-claro) :is(strong, h2, h3, .frase, .proyecto-nombre, .proyecto-nombre-grande, .exp-empresa) { color: var(--tinta) !important; }
 :is(.card-turquesa, .card-oscuro, .card-verde-claro) :is(.chip-borde, .proyecto-tags span) { border-color: rgba(22, 112, 125, 0.35) !important; }
-:is(.card-turquesa, .card-oscuro, .card-verde-claro) .cs-img { background: #C9E8EC; }
+:is(.card-turquesa, .card-oscuro, .card-verde-claro) .cs-img { background: #C4ECF1; }
 .cs-etiqueta-mostaza, .pill-rojo, .contacto-link.card-rojo { background: var(--turquesa-texto) !important; color: #FFFFFF !important; }
 :is(.card-turquesa, .card-oscuro, .card-verde-claro) .cs-etiqueta-mostaza { color: #FFFFFF !important; }
 .contacto-link.card-rojo * { color: #FFFFFF !important; }
 .pill-rojo:hover { background: var(--tinta) !important; }
 .card-rojo :is(.kicker, .label) { color: var(--turquesa-texto); }
 /* Cards destacadas en turquesa oscuro */
-.card-destacada { background: var(--turquesa-texto); color: #FFFFFF; --sobre-oscuro: #E6F4F6; --celeste: #C4ECF1; --borde-oscuro: rgba(255, 255, 255, 0.5); }
+.card-destacada { background: var(--turquesa-texto); color: #FFFFFF; --sobre-oscuro: #E0F2F4; --celeste: #C4ECF1; --borde-oscuro: rgba(255, 255, 255, 0.5); }
 .card-destacada .label, .card-destacada .celeste { color: #C4ECF1; }
 .card-destacada .chip-borde { color: #FFFFFF; }
 #proyectos .card { background: var(--blanco) !important; }
@@ -531,7 +530,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--tinta); outline
 .error-titulo { margin: 0; font-size: 48px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.05; color: var(--tinta); }
 .error-texto { margin: 0; max-width: 520px; font-size: 18px; line-height: 1.55; color: var(--texto-suave); }
 .error-acciones { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
-.pill-borde { border: 1px solid #D5DCDC; }
+.pill-borde { border: 1px solid var(--borde); }
 @media (max-width: 480px) { .error-titulo { font-size: 36px; } .error-card { padding: 48px 24px; } }
 
 /* Imágenes ampliables */
@@ -602,7 +601,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--tinta); outline
 [data-theme="dark"] :is(.card-turquesa, .card-oscuro, .card-verde-claro) :is(.chip-borde, .proyecto-tags span) { border-color: rgba(108, 207, 218, 0.35) !important; }
 [data-theme="dark"] .pie { border-top-color: rgba(255, 255, 255, 0.14); }
 [data-theme="dark"] :is(.card-turquesa, .card-oscuro, .card-verde-claro) .cs-img, [data-theme="dark"] .card-rojo .imagen-chica { background: #1D4442; }
-[data-theme="dark"] .cs-material .cs-img { background: #212C2A; }
+[data-theme="dark"] .cs-material .cs-img { background: var(--fondo); }
 [data-theme="dark"] .proyecto-logro { box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4); }
 [data-theme="dark"] .nav-links { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); }
 [data-theme="dark"] a:focus-visible, [data-theme="dark"] button:focus-visible { box-shadow: 0 0 0 6px var(--fondo); }
