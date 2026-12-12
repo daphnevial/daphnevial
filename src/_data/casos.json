@@ -1,5 +1,46 @@
 [
   {
+    "slug": "afiliacion-empresas",
+    "nombre": "Afiliación de empresas",
+    "etiqueta": "Caja de compensación · Flujo web para pymes",
+    "imagen": "/img/afiliacion/portada.png",
+    "plantilla": "afiliacion",
+    "card": {
+      "logro": "De 90 a 11 días",
+      "categoria": "UX/UI · Flujo web",
+      "subtitulo": "Un trámite análogo convertido en un flujo web de 5 pasos",
+      "desafio": "Afiliarse tomaba casi 3 meses porque todo dependía del correo y de un ejecutivo.",
+      "tags": [
+        "Figma",
+        "Design System",
+        "Maze",
+        "Looker Studio",
+        "IA"
+      ],
+      "contexto": "Caja de compensación · 2026"
+    }
+  },
+  {
+    "slug": "home-app",
+    "nombre": "Rediseño del home de la app",
+    "etiqueta": "2025 · App móvil",
+    "imagen": "/img/home/portada.png",
+    "plantilla": "home",
+    "card": {
+      "logro": "App Store: de 3.4 a 3.8",
+      "categoria": "UX/UI · App móvil",
+      "subtitulo": "De una botonera estática a un home personalizado",
+      "desafio": "El home era igual para todos y no mostraba la situación de cada afiliado.",
+      "tags": [
+        "Figma",
+        "Maze",
+        "Benchmark",
+        "Test comparativo"
+      ],
+      "contexto": "Caja de compensación · 2025"
+    }
+  },
+  {
     "slug": "proyecto-sia",
     "nombre": "Proyecto SIA",
     "etiqueta": "2024 · Herramienta interna B2B",
@@ -48,47 +89,6 @@
         "Test de prototipo"
       ],
       "contexto": "Imprenta de estuches · 2024"
-    }
-  },
-  {
-    "slug": "afiliacion-empresas",
-    "nombre": "Afiliación de empresas",
-    "etiqueta": "Caja de compensación · Flujo web para pymes",
-    "imagen": "/img/afiliacion/portada.png",
-    "plantilla": "afiliacion",
-    "card": {
-      "logro": "De 90 a 11 días",
-      "categoria": "UX/UI · Flujo web",
-      "subtitulo": "Un trámite análogo convertido en un flujo web de 5 pasos",
-      "desafio": "Afiliarse tomaba casi 3 meses porque todo dependía del correo y de un ejecutivo.",
-      "tags": [
-        "Figma",
-        "Design System",
-        "Maze",
-        "Looker Studio",
-        "IA"
-      ],
-      "contexto": "Caja de compensación · 2026"
-    }
-  },
-  {
-    "slug": "home-app",
-    "nombre": "Rediseño del home de la app",
-    "etiqueta": "2025 · App móvil",
-    "imagen": "/img/home/portada.png",
-    "plantilla": "home",
-    "card": {
-      "logro": "App Store: de 3.4 a 3.8",
-      "categoria": "UX/UI · App móvil",
-      "subtitulo": "De una botonera estática a un home personalizado",
-      "desafio": "El home era igual para todos y no mostraba la situación de cada afiliado.",
-      "tags": [
-        "Figma",
-        "Maze",
-        "Benchmark",
-        "Test comparativo"
-      ],
-      "contexto": "Caja de compensación · 2025"
     }
   },
   {
