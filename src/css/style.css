@@ -619,12 +619,14 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--tinta); outline
 .visor.con-zoom .visor-lienzo { cursor: grab; }
 .visor.con-zoom .visor-lienzo img { border-radius: 0; }
 .visor.arrastrando .visor-lienzo { cursor: grabbing; }
-.visor-zoom { position: fixed; top: 16px; left: 16px; display: inline-flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: #FFFFFF; color: #1A2420; }
+.visor-zoom { position: fixed; top: 16px; left: 16px; display: inline-flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: #FFFFFF; color: #1A2420; box-shadow: 0 0 0 1px rgba(26, 36, 32, 0.3), 0 2px 8px rgba(0, 0, 0, 0.35); }
 .visor-btn { width: 40px; height: 40px; border: 0; border-radius: 999px; background: transparent; color: inherit; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
 .visor-btn:hover { background: #E0F2F4; }
 .visor-btn svg { width: 20px; height: 20px; }
 .visor-nivel { min-width: 48px; text-align: center; font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; }
-.visor-cerrar { color: #1A2420 !important; }
+.visor-cerrar { background: #1A2420; color: #FFFFFF !important; box-shadow: 0 0 0 2px #FFFFFF, 0 2px 8px rgba(0, 0, 0, 0.35); }
+.visor-cerrar:hover { background: #16707D; }
+.visor-cerrar:focus-visible { outline: 3px solid #E8B04B; outline-offset: 3px; }
 .visor-pie { position: fixed; left: 16px; right: 16px; bottom: 16px; display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none; text-align: center; }
 .visor-pie p { margin: 0; color: #FFFFFF; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); }
 .visor-cap { font-size: 15px; font-weight: 500; }
