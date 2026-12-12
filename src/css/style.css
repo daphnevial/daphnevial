@@ -549,3 +549,4 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--tinta); outline
 /* Íconos antes del texto en los botones de contacto */
 .contacto-texto { display: inline-flex; align-items: center; gap: 12px; min-width: 0; }
 .contacto-icono { width: 22px; height: 22px; flex-shrink: 0; }
+.contacto-link:not(.card-rojo) .contacto-icono { color: var(--turquesa-texto); }
