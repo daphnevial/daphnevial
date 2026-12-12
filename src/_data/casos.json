@@ -72,25 +72,6 @@
     }
   },
   {
-    "slug": "bendipet",
-    "nombre": "Bendipet",
-    "etiqueta": "Proyecto Diplomado UX · App móvil",
-    "imagen": "/img/bendipet/portada.png",
-    "plantilla": "bendipet",
-    "card": {
-      "categoria": "UX/UI · App móvil",
-      "subtitulo": "La ficha médica de tu mascota, siempre a mano",
-      "desafio": "A los tutores les cuesta guardar y ordenar la información veterinaria de sus mascotas.",
-      "tags": [
-        "Research",
-        "Arquitectura de información",
-        "Journey map",
-        "UI"
-      ],
-      "contexto": "Diplomado UX PUCV · 2021"
-    }
-  },
-  {
     "slug": "home-app",
     "nombre": "Rediseño del home de la app",
     "etiqueta": "2025 · App móvil",
@@ -108,6 +89,25 @@
         "Test comparativo"
       ],
       "contexto": "Caja de compensación · 2025"
+    }
+  },
+  {
+    "slug": "bendipet",
+    "nombre": "Bendipet",
+    "etiqueta": "Proyecto Diplomado UX · App móvil",
+    "imagen": "/img/bendipet/portada.png",
+    "plantilla": "bendipet",
+    "card": {
+      "categoria": "UX/UI · App móvil",
+      "subtitulo": "La ficha médica de tu mascota, siempre a mano",
+      "desafio": "A los tutores les cuesta guardar y ordenar la información veterinaria de sus mascotas.",
+      "tags": [
+        "Research",
+        "Arquitectura de información",
+        "Journey map",
+        "UI"
+      ],
+      "contexto": "Diplomado UX PUCV · 2021"
     }
   },
   {
