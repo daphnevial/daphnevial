@@ -496,3 +496,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--tinta); outline
   .nav-links .pill:not(.pill-rojo):hover { background: var(--turquesa-palido); }
   .nav-links .pill-rojo { margin-top: 8px; text-align: center; border-radius: 999px; }
 }
+/* En celular, SIA con los mismos tamaños de texto que las demás cards */
+@media (max-width: 820px) {
+  .proyecto-principal .proyecto-nombre-grande { font-size: 22px; font-weight: 700; }
+  .proyecto-principal .proyecto-subtitulo { font-size: 16px; }
+  .proyecto-principal .proyecto-desafio { font-size: 15px; }
+  .proyecto-principal { gap: 16px; }
+}
