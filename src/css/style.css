@@ -518,10 +518,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--tinta); outline
 .cs-siguiente .cs-sig-volver { justify-content: flex-start; }
 .cs-siguiente .card:hover .chevron { transform: translateX(3px); }
 .cs-siguiente .cs-sig-volver:hover .chevron { transform: translateX(-3px); }
-/* Turquesa más oscuro para cards destacadas y botones */
-:root { --turquesa-oscuro: #0E525B; }
-.card-destacada { background: var(--turquesa-oscuro); }
-.cs-etiqueta-mostaza, .pill-rojo, .contacto-link.card-rojo { background: var(--turquesa-oscuro) !important; }
 
 /* Menú de los casos con Contacto */
 .nav-caso { display: flex; gap: 8px; align-items: center; }
