@@ -24,8 +24,14 @@
     </main>
   </div>
   <dialog class="visor" aria-label="Imagen ampliada">
+    <div class="visor-lienzo"><img alt="" draggable="false"></div>
+    <div class="visor-zoom" role="group" aria-label="Zoom">
+      <button class="visor-btn visor-menos" type="button" aria-label="Alejar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <span class="visor-nivel" aria-live="polite">100%</span>
+      <button class="visor-btn visor-mas" type="button" aria-label="Acercar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+    </div>
     <button class="visor-cerrar" type="button" aria-label="Cerrar imagen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
-    <figure class="visor-contenido"><img alt=""><figcaption></figcaption></figure>
+    <div class="visor-pie"><p class="visor-cap"></p><p class="visor-ayuda">Toca la imagen para acercar · pellizca o usa la rueda para hacer zoom</p></div>
   </dialog>
   <script>
     (function () {
@@ -52,9 +58,33 @@
     (function () {
       var visor = document.querySelector('.visor');
       if (!visor || !visor.showModal) return;
-      var vImg = visor.querySelector('img'), vCap = visor.querySelector('figcaption'), ultimo = null;
-      var imgs = document.querySelectorAll('.cs img');
-      imgs.forEach(function (img) {
+      var lienzo = visor.querySelector('.visor-lienzo'), vImg = lienzo.querySelector('img');
+      var vCap = visor.querySelector('.visor-cap'), nivel = visor.querySelector('.visor-nivel');
+      var ultimo = null, escala = 1, base = { w: 0, h: 0 }, MAX = 5;
+
+      function medir() {
+        var nw = vImg.naturalWidth || 1, nh = vImg.naturalHeight || 1;
+        var aw = lienzo.clientWidth - 32, ah = lienzo.clientHeight - 150;
+        var f = Math.min(aw / nw, ah / nh, 1400 / nw);
+        base = { w: nw * f, h: nh * f };
+      }
+      function aplicar(nueva, cx, cy) {
+        nueva = Math.max(1, Math.min(MAX, nueva));
+        if (cx === undefined) { var r0 = lienzo.getBoundingClientRect(); cx = r0.left + r0.width / 2; cy = r0.top + r0.height / 2; }
+        var r = vImg.getBoundingClientRect();
+        var fx = r.width ? (cx - r.left) / r.width : 0.5, fy = r.height ? (cy - r.top) / r.height : 0.5;
+        escala = nueva;
+        vImg.style.width = (base.w * escala) + 'px';
+        vImg.style.height = (base.h * escala) + 'px';
+        var n = vImg.getBoundingClientRect();
+        lienzo.scrollLeft += n.left + fx * n.width - cx;
+        lienzo.scrollTop += n.top + fy * n.height - cy;
+        visor.classList.toggle('con-zoom', escala > 1.01);
+        nivel.textContent = Math.round(escala * 100) + '%';
+      }
+      function reiniciar() { medir(); escala = 1; aplicar(1); lienzo.scrollTop = 0; lienzo.scrollLeft = 0; }
+
+      document.querySelectorAll('.cs img').forEach(function (img) {
         if (img.closest('a')) return;
         img.classList.add('zoomable');
         img.setAttribute('tabindex', '0');
@@ -62,17 +92,71 @@
         img.setAttribute('aria-label', 'Ampliar imagen: ' + (img.alt || 'imagen'));
         function abrir() {
           ultimo = img;
-          vImg.src = img.currentSrc || img.src;
           vImg.alt = img.alt || '';
           vCap.textContent = img.alt || '';
+          vImg.onload = reiniciar;
+          vImg.src = img.currentSrc || img.src;
           visor.showModal();
+          if (vImg.complete && vImg.naturalWidth) reiniciar();
         }
         img.addEventListener('click', abrir);
         img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } });
       });
-      function cerrar() { visor.close(); }
-      visor.addEventListener('click', function (e) { if (e.target !== vCap) cerrar(); });
-      visor.addEventListener('close', function () { vImg.removeAttribute('src'); if (ultimo) ultimo.focus(); });
+
+      // Gestos: arrastrar, pellizcar y tocar
+      var punteros = {}, inicio = null, pinza = null, movido = false;
+      function lista() { return Object.keys(punteros).map(function (k) { return punteros[k]; }); }
+      lienzo.addEventListener('pointerdown', function (e) {
+        punteros[e.pointerId] = { x: e.clientX, y: e.clientY };
+        try { lienzo.setPointerCapture(e.pointerId); } catch (err) {}
+        var l = lista();
+        if (l.length === 1) { inicio = { x: e.clientX, y: e.clientY, t: Date.now() }; movido = false; }
+        if (l.length === 2) { pinza = { d: Math.hypot(l[0].x - l[1].x, l[0].y - l[1].y), e: escala }; movido = true; }
+      });
+      lienzo.addEventListener('pointermove', function (e) {
+        var p = punteros[e.pointerId]; if (!p) return;
+        var dx = e.clientX - p.x, dy = e.clientY - p.y;
+        p.x = e.clientX; p.y = e.clientY;
+        var l = lista();
+        if (l.length === 2 && pinza) {
+          var d = Math.hypot(l[0].x - l[1].x, l[0].y - l[1].y);
+          aplicar(pinza.e * d / pinza.d, (l[0].x + l[1].x) / 2, (l[0].y + l[1].y) / 2);
+        } else if (l.length === 1) {
+          if (inicio && Math.hypot(e.clientX - inicio.x, e.clientY - inicio.y) > 6) movido = true;
+          if (movido) { lienzo.scrollLeft -= dx; lienzo.scrollTop -= dy; visor.classList.add('arrastrando'); }
+        }
+      });
+      function soltar(e) {
+        if (!punteros[e.pointerId]) return;
+        delete punteros[e.pointerId];
+        if (lista().length < 2) pinza = null;
+        if (lista().length) return;
+        visor.classList.remove('arrastrando');
+        if (e.type === 'pointerup' && !movido && inicio) {
+          var ri = vImg.getBoundingClientRect();
+          var enImagen = e.clientX >= ri.left && e.clientX <= ri.right && e.clientY >= ri.top && e.clientY <= ri.bottom;
+          if (enImagen) aplicar(escala > 1.01 ? 1 : 2.5, e.clientX, e.clientY);
+          else if (escala <= 1.01) visor.close();
+        }
+        inicio = null;
+      }
+      lienzo.addEventListener('pointerup', soltar);
+      lienzo.addEventListener('pointercancel', soltar);
+      lienzo.addEventListener('wheel', function (e) {
+        e.preventDefault();
+        aplicar(escala * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0025)), e.clientX, e.clientY);
+      }, { passive: false });
+
+      visor.querySelector('.visor-mas').addEventListener('click', function () { aplicar(escala * 1.5); });
+      visor.querySelector('.visor-menos').addEventListener('click', function () { aplicar(escala / 1.5); });
+      visor.querySelector('.visor-cerrar').addEventListener('click', function () { visor.close(); });
+      visor.addEventListener('keydown', function (e) {
+        if (e.key === '+' || e.key === '=') { e.preventDefault(); aplicar(escala * 1.5); }
+        else if (e.key === '-') { e.preventDefault(); aplicar(escala / 1.5); }
+        else if (e.key === '0') { e.preventDefault(); aplicar(1); }
+      });
+      window.addEventListener('resize', function () { if (visor.open) reiniciar(); });
+      visor.addEventListener('close', function () { vImg.removeAttribute('src'); vImg.onload = null; punteros = {}; if (ultimo) ultimo.focus(); });
     })();
   </script>
 </body>

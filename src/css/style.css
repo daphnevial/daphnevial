@@ -540,9 +540,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--tinta); outline
 .visor { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; margin: 0; overflow: hidden; }
 .visor::backdrop { background: rgba(14, 22, 20, 0.88); }
 .visor[open] { display: flex; align-items: center; justify-content: center; }
-.visor-contenido { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 64px 16px 24px; max-width: 100%; max-height: 100%; }
-.visor-contenido img { max-width: min(1400px, 100%); max-height: calc(100vh - 140px); width: auto; height: auto; object-fit: contain; border-radius: 12px; background: #FFFFFF; cursor: zoom-out; }
-.visor-contenido figcaption { color: #FFFFFF; font-size: 15px; text-align: center; }
 .visor-cerrar { position: fixed; top: 16px; right: 16px; width: 48px; height: 48px; border: 0; border-radius: 999px; background: #FFFFFF; color: var(--tinta); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
 .visor-cerrar svg { width: 24px; height: 24px; }
 .visor, .visor * { font-family: 'Roboto', system-ui, sans-serif; }
@@ -613,3 +610,23 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--tinta); outline
   .nav-caso .pill-volver { width: 46px; height: 46px; padding: 0; justify-content: center; }
   .logo { white-space: nowrap; }
 }
+
+/* Visor con zoom */
+.visor[open] { display: block; }
+.visor-lienzo { position: absolute; inset: 0; overflow: auto; display: grid; padding: 76px 16px 74px; touch-action: none; overscroll-behavior: contain; scrollbar-width: none; cursor: zoom-in; }
+.visor-lienzo::-webkit-scrollbar { display: none; }
+.visor-lienzo img { margin: auto; max-width: none; max-height: none; object-fit: contain; border-radius: 12px; background: #FFFFFF; user-select: none; -webkit-user-drag: none; }
+.visor.con-zoom .visor-lienzo { cursor: grab; }
+.visor.con-zoom .visor-lienzo img { border-radius: 0; }
+.visor.arrastrando .visor-lienzo { cursor: grabbing; }
+.visor-zoom { position: fixed; top: 16px; left: 16px; display: inline-flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: #FFFFFF; color: #1A2420; }
+.visor-btn { width: 40px; height: 40px; border: 0; border-radius: 999px; background: transparent; color: inherit; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+.visor-btn:hover { background: #E0F2F4; }
+.visor-btn svg { width: 20px; height: 20px; }
+.visor-nivel { min-width: 48px; text-align: center; font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.visor-cerrar { color: #1A2420 !important; }
+.visor-pie { position: fixed; left: 16px; right: 16px; bottom: 16px; display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none; text-align: center; }
+.visor-pie p { margin: 0; color: #FFFFFF; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); }
+.visor-cap { font-size: 15px; font-weight: 500; }
+.visor-ayuda { font-size: 13px; opacity: 0.8; }
+.visor.con-zoom .visor-ayuda { visibility: hidden; }
