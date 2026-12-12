@@ -522,3 +522,31 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--tinta); outline
 :root { --turquesa-oscuro: #0E525B; }
 .card-destacada { background: var(--turquesa-oscuro); }
 .cs-etiqueta-mostaza, .pill-rojo, .contacto-link.card-rojo { background: var(--turquesa-oscuro) !important; }
+
+/* Menú de los casos con Contacto */
+.nav-caso { display: flex; gap: 8px; align-items: center; }
+.solo-movil { display: none; }
+@media (max-width: 480px) { .solo-desktop { display: none; } .solo-movil { display: inline; } }
+
+/* Página de error */
+.error-card { align-items: center; text-align: center; padding: 64px 28px; gap: 16px; margin: 24px 0 48px; }
+.error-icono { display: inline-flex; align-items: center; justify-content: center; width: 96px; height: 96px; border-radius: 999px; background: var(--turquesa-palido); color: var(--turquesa-texto); margin-bottom: 8px; }
+.error-icono svg { width: 48px; height: 48px; }
+.error-titulo { margin: 0; font-size: 48px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.05; color: var(--tinta); }
+.error-texto { margin: 0; max-width: 520px; font-size: 18px; line-height: 1.55; color: var(--texto-suave); }
+.error-acciones { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+.pill-borde { border: 1px solid #D5DCDC; }
+@media (max-width: 480px) { .error-titulo { font-size: 36px; } .error-card { padding: 48px 24px; } }
+
+/* Imágenes ampliables */
+.zoomable { cursor: zoom-in; }
+.zoomable:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+.visor { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; margin: 0; overflow: hidden; }
+.visor::backdrop { background: rgba(14, 22, 20, 0.88); }
+.visor[open] { display: flex; align-items: center; justify-content: center; }
+.visor-contenido { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 64px 16px 24px; max-width: 100%; max-height: 100%; }
+.visor-contenido img { max-width: min(1400px, 100%); max-height: calc(100vh - 140px); width: auto; height: auto; object-fit: contain; border-radius: 12px; background: #FFFFFF; cursor: zoom-out; }
+.visor-contenido figcaption { color: #FFFFFF; font-size: 15px; text-align: center; }
+.visor-cerrar { position: fixed; top: 16px; right: 16px; width: 48px; height: 48px; border: 0; border-radius: 999px; background: #FFFFFF; color: var(--tinta); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.visor-cerrar svg { width: 24px; height: 24px; }
+.visor, .visor * { font-family: 'Roboto', system-ui, sans-serif; }

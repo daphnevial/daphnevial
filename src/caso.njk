@@ -11,7 +11,10 @@ eleventyComputed:
 {% set siguiente = casosPublicados[(pagination.pageNumber + 1) % (casosPublicados | length)] %}
 <nav class="nav" aria-label="Principal">
   <a class="logo" href="/">Daphne Vial<span class="rojo">.</span></a>
-  <a class="pill pill-volver" href="/#proyectos"><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Volver a proyectos</span></a>
+  <div class="nav-caso">
+    <a class="pill pill-volver" href="/#proyectos"><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="solo-desktop">Volver a proyectos</span><span class="solo-movil">Proyectos</span></a>
+    <a class="pill pill-rojo" href="/#contacto">Contacto</a>
+  </div>
 </nav>
 
 {% if caso.plantilla == "sia" %}

@@ -16,5 +16,36 @@
       {{ content | safe }}
     </main>
   </div>
+  <dialog class="visor" aria-label="Imagen ampliada">
+    <button class="visor-cerrar" type="button" aria-label="Cerrar imagen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
+    <figure class="visor-contenido"><img alt=""><figcaption></figcaption></figure>
+  </dialog>
+  <script>
+    (function () {
+      var visor = document.querySelector('.visor');
+      if (!visor || !visor.showModal) return;
+      var vImg = visor.querySelector('img'), vCap = visor.querySelector('figcaption'), ultimo = null;
+      var imgs = document.querySelectorAll('.cs img');
+      imgs.forEach(function (img) {
+        if (img.closest('a')) return;
+        img.classList.add('zoomable');
+        img.setAttribute('tabindex', '0');
+        img.setAttribute('role', 'button');
+        img.setAttribute('aria-label', 'Ampliar imagen: ' + (img.alt || 'imagen'));
+        function abrir() {
+          ultimo = img;
+          vImg.src = img.currentSrc || img.src;
+          vImg.alt = img.alt || '';
+          vCap.textContent = img.alt || '';
+          visor.showModal();
+        }
+        img.addEventListener('click', abrir);
+        img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } });
+      });
+      function cerrar() { visor.close(); }
+      visor.addEventListener('click', function (e) { if (e.target !== vCap) cerrar(); });
+      visor.addEventListener('close', function () { vImg.removeAttribute('src'); if (ultimo) ultimo.focus(); });
+    })();
+  </script>
 </body>
 </html>
