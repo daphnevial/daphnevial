@@ -1,9 +1,27 @@
 <nav class="nav" aria-label="Principal">
   <a class="logo" href="/">Daphne Vial<span class="rojo">.</span></a>
-  <div class="nav-links">
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú">
+    <svg class="nav-ic-abrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+    <svg class="nav-ic-cerrar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+  </button>
+  <div class="nav-links" id="nav-links">
     <a class="pill" href="/#sobre-mi">Sobre mí</a>
     <a class="pill" href="/#experiencia">Experiencia</a>
     <a class="pill" href="/#proyectos">Proyectos</a>
     <a class="pill pill-rojo" href="#contacto">Contacto</a>
   </div>
 </nav>
+<script>
+  (function () {
+    var nav = document.currentScript.previousElementSibling;
+    var btn = nav.querySelector('.nav-toggle');
+    function cerrar() { nav.classList.remove('abierto'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Abrir menú'); }
+    btn.addEventListener('click', function () {
+      var abierto = nav.classList.toggle('abierto');
+      btn.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+      btn.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+    });
+    nav.querySelectorAll('.nav-links a').forEach(function (a) { a.addEventListener('click', cerrar); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('abierto')) { cerrar(); btn.focus(); } });
+  })();
+</script>
