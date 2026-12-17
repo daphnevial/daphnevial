@@ -29,7 +29,7 @@
     <a href="/casos/{{ p.slug }}/" class="{{ clase }}">{{ contenido(p) }}</a>
     {% endif %}
   {%- endmacro %}
-  <div class="bento cols-3 proyectos-grid">
+  <div class="bento proyectos-grid">
     {% for p in casos %}{{ tarjeta(p) }}{% endfor %}
   </div>
 </section>

@@ -122,6 +122,12 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .seccion > .bento + .bento { margin-top: -8px; }
 /* Todas las cards de proyectos del mismo tamaño */
 .proyectos-grid { grid-auto-rows: 1fr; }
+/* Escritorio: 3 cards por fila; si la última fila tiene 2, quedan centradas */
+@media (min-width: 821px) {
+  .proyectos-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .proyectos-grid > * { grid-column: span 2; }
+  .proyectos-grid > :nth-child(3n+1):nth-last-child(2) { grid-column: 2 / span 2; }
+}
 .proyectos-grid .proyecto { justify-content: flex-start; }
 .proyectos-grid .proyecto-texto { flex-grow: 1; }
 .proyectos-grid .proyecto-contexto { margin-top: auto; padding-top: 4px; }
