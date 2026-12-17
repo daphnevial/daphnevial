@@ -123,7 +123,13 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* Todas las cards de proyectos del mismo tamaño */
 .proyectos-grid { grid-auto-rows: 1fr; }
 /* Card que ocupa el espacio de dos (Afiliación) */
-@media (min-width: 821px) { .proyectos-grid .proyecto-ancho { grid-column: span 2; } }
+@media (min-width: 821px) {
+  .proyectos-grid .proyecto-ancho { grid-column: span 2; }
+  /* La imagen crece para llenar el alto y no deja espacio en blanco */
+  .proyectos-grid .proyecto-ancho .imagen-chica { flex-grow: 1; height: auto; min-height: 170px; }
+  .proyectos-grid .proyecto-ancho .imagen-chica img { position: absolute; inset: 0; }
+  .proyectos-grid .proyecto-ancho .proyecto-texto { flex-grow: 0; }
+}
 .proyectos-grid .proyecto { justify-content: flex-start; }
 .proyectos-grid .proyecto-texto { flex-grow: 1; }
 .proyectos-grid .proyecto-contexto { margin-top: auto; padding-top: 4px; }
