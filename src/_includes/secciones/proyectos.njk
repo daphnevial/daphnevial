@@ -1,5 +1,5 @@
-{%- macro contenido(p, grande) -%}
-  <div class="imagen {{ 'imagen-grande' if grande else 'imagen-chica' }}">
+{%- macro contenido(p) -%}
+  <div class="imagen imagen-chica">
     {%- if p.imagen %}<img src="{{ p.imagen }}?v={{ version }}" alt="{{ p.nombre }}">
     {%- elif p.enConstruccion %}En construcción
     {%- else %}Imagen pendiente{% endif -%}
@@ -7,7 +7,7 @@
   </div>
   <div class="proyecto-texto">
     {%- if p.card %}<span class="proyecto-categoria">{{ p.card.categoria }}</span>{% endif %}
-    <span class="{{ 'proyecto-nombre-grande' if grande else 'proyecto-nombre' }}">{{ p.nombre }}{% if p.nota %} <span class="proyecto-nota">({{ p.nota }})</span>{% endif %}{% if not p.enConstruccion %}<span class="proyecto-icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>{% endif %}</span>
+    <span class="proyecto-nombre">{{ p.nombre }}{% if p.nota %} <span class="proyecto-nota">({{ p.nota }})</span>{% endif %}{% if not p.enConstruccion %}<span class="proyecto-icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>{% endif %}</span>
     {%- if p.card %}
     <span class="proyecto-subtitulo">{{ p.card.subtitulo }}</span>
     <p class="proyecto-desafio"><strong>Desafío:</strong> {{ p.card.desafio }}</p>
@@ -21,20 +21,15 @@
     <h2 class="titulo">Proyectos</h2>
     <span class="muted">Haz clic en un proyecto para ver el caso de estudio</span>
   </div>
-  {%- macro tarjeta(p, grande) -%}
-    {% set clase = "card" + (" proyecto-principal span-2 row-2" if grande else " proyecto") + (" en-construccion" if p.enConstruccion else "") %}
+  {%- macro tarjeta(p) -%}
+    {% set clase = "card proyecto" + (" en-construccion" if p.enConstruccion else "") %}
     {% if p.enConstruccion %}
-    <div class="{{ clase }}">{{ contenido(p, grande) }}</div>
+    <div class="{{ clase }}">{{ contenido(p) }}</div>
     {% else %}
-    <a href="/casos/{{ p.slug }}/" class="{{ clase }}">{{ contenido(p, grande) }}</a>
+    <a href="/casos/{{ p.slug }}/" class="{{ clase }}">{{ contenido(p) }}</a>
     {% endif %}
   {%- endmacro %}
-  <div class="bento cols-3">
-    {% for p in casos.slice(0, 3) %}{{ tarjeta(p, loop.first) }}{% endfor %}
+  <div class="bento cols-3 proyectos-grid">
+    {% for p in casos %}{{ tarjeta(p) }}{% endfor %}
   </div>
-  {% if casos.length > 3 %}
-  <div class="bento cols-2">
-    {% for p in casos.slice(3) %}{{ tarjeta(p, false) }}{% endfor %}
-  </div>
-  {% endif %}
 </section>
