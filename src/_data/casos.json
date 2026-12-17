@@ -1,6 +1,7 @@
 [
   {
     "slug": "afiliacion-empresas",
+    "ancho": true,
     "nombre": "Afiliación de empresas",
     "etiqueta": "Caja de compensación · Flujo web para pymes",
     "imagen": "/img/afiliacion/portada.png",
