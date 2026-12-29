@@ -109,7 +109,7 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .exp-detalle { margin: 0; font-size: 16px; line-height: 1.5; color: var(--texto-suave); }
 
 /* Proyectos */
-.imagen { border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center; font-weight: 500; }
+.imagen { border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; font-weight: 500; }
 .imagen-chica { height: 120px; background: var(--turquesa-palido); color: var(--acento); }
 .proyecto { justify-content: space-between; gap: 16px; }
 .proyecto-nombre { font-size: 22px; font-weight: 700; }
@@ -200,10 +200,10 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .cs-portada { padding: 16px; }
 
 /* Imágenes (con recuadro mientras no haya archivo) */
-.cs-img { border-radius: 14px; overflow: hidden; background: var(--turquesa-palido); color: var(--acento); display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 500; font-size: 15px; padding: 0; aspect-ratio: 16 / 10; }
+.cs-img { border-radius: 8px; overflow: hidden; background: var(--turquesa-palido); color: var(--acento); display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 500; font-size: 15px; padding: 0; aspect-ratio: 16 / 10; }
 .cs-img span { padding: 16px; }
 .cs-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.cs-img-pantalla { background: transparent; border: 1px solid var(--borde); border-radius: 10px; }
+.cs-img-pantalla { background: transparent; border: 1px solid var(--borde); border-radius: 8px; }
 .cs-img-portada { aspect-ratio: 3 / 1; background: var(--turquesa-claro); color: var(--blanco); font-size: 18px; font-weight: 700; }
 
 /* Problema */
@@ -284,7 +284,7 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .cs-contexto-home > .cs-columna > .card { justify-content: center; }
 .cs-solucion-home { grid-template-columns: auto 1fr; }
 .cs-solucion-home .cs-pantalla-movil .cs-img-natural { width: 220px; }
-.cs-pantalla-movil .cs-img-natural { max-width: 340px; margin: 0 auto; border-radius: 18px; border: 1px solid var(--borde); }
+.cs-pantalla-movil .cs-img-natural { max-width: 340px; margin: 0 auto; border-radius: 8px; border: 1px solid var(--borde); }
 .cs-lista:not(.card) { padding: 0; display: flex; flex-direction: column; gap: 10px; }
 
 /* Caso Afiliación */
