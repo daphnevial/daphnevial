@@ -14,7 +14,7 @@
   /* Cambian según la card: blanca, pálida o destacada */
   --texto-card: #D9DED6;
   --borde-chip: #3E4C45;
-  --radio: 24px;
+  --radio: 12px;
 }
 
 * { box-sizing: border-box; }
